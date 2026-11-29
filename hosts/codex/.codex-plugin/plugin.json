@@ -1,6 +1,6 @@
 {
   "name": "omatic-governance",
-  "version": "1.0.1-candidate.6",
+  "version": "1.2.0",
   "skills": "./skills/",
   "hooks": "./hooks/hooks.json"
 }

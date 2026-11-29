@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "source" / "core-crew"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DEFAULT_MCP_URL = "https://factory.o-matic.ai/mcp"
 CLAUDE_MCP_NAME = "o-matic-server"
 CURSOR_MCP_NAME = "omatic-server"  # matches hosts/cursor/hooks/preflight.py default

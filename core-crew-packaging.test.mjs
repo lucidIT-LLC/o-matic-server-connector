@@ -18,7 +18,7 @@ test("core-crew builder outputs are committed, deterministic, and have no releas
 
 test("bundled Claude plugin carries crew skills, agents, and a user-set MCP URL", async () => {
   const plugin = await readJson("hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json");
-  assert.equal(plugin.version, "1.1.0");
+  assert.equal(plugin.version, "1.2.0");
   assert.equal(plugin.skills, "./skills/");
   assert.deepEqual(plugin.agents, ["./agents/probot.md", "./agents/fred.md", "./agents/data.md"]);
   assert.equal(plugin.mcpServers["o-matic-server"].url, "${user_config.server_url}");
@@ -41,7 +41,7 @@ test("fallback Claude crew plugin depends on the connection plugin and declares 
 
 test("bundled Cursor plugin carries skills, agents, hooks, and MCP", async () => {
   const plugin = await readJson("hosts/cursor/bundled/.cursor-plugin/plugin.json");
-  assert.equal(plugin.version, "1.1.0");
+  assert.equal(plugin.version, "1.2.0");
   assert.equal(plugin.skills, "./skills/");
   assert.equal(plugin.agents, "./agents/");
   assert.equal(plugin.hooks, "./hooks/hooks.json");
