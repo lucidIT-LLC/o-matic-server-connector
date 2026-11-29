@@ -1,0 +1,24 @@
+{
+  "host": "grok-bot",
+  "pluginId": "omatic-governance",
+  "samePluginAs": ["cursor", "claude", "codex", "m365-copilot", "openclaw", "hermes"],
+  "agentsIncluded": true,
+  "skillsIncluded": true,
+  "component": "omatic-routing-clamp",
+  "package": {
+    "kind": "cursor-format-plugin",
+    "source": "hosts/cursor/bundled",
+    "marketplace": ".cursor-plugin/marketplace.json",
+    "skill": "skills/omatic-routing-clamp/SKILL.md",
+    "selfCheck": "skills/omatic-routing-clamp/scripts/clamp.mjs",
+    "why": "Grok Bot installs Cursor Marketplace plugins (skills + MCP) from Connect apps; its docs describe no plugin tool hooks."
+  },
+  "clientEnforcement": "self-check skill; a turn that skips it is not intercepted",
+  "serverPairing": "o-matic-server: kernel_delegate and kernel_return accept live roster roles (status active or opt_in)",
+  "acceptance": "pending",
+  "docs": [
+    "https://docs.x.ai/grok-bot/computer-and-apps",
+    "https://docs.x.ai/grok-bot/skills-routines-and-automations",
+    "https://docs.x.ai/build/features/skills-plugins-marketplaces"
+  ]
+}

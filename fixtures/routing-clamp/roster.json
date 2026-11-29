@@ -1,0 +1,11 @@
+{
+  "columns": ["agent_name", "status"],
+  "rows": [
+    {"agent_name": "probot", "status": "active"},
+    {"agent_name": "fred", "status": "active"},
+    {"agent_name": "data", "status": "active"},
+    {"agent_name": "carver", "status": "active"},
+    {"agent_name": "scout", "status": "opt_in"},
+    {"agent_name": "oldbot", "status": "retired"}
+  ]
+}

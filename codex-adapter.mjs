@@ -29,7 +29,7 @@ export async function prepareCodexAdapter({ toolNames, version } = {}) {
     status: "prepared_not_validated", acceptance: "pending",
     files: {
       "plugin.json": json(manifest), "hooks/hooks.json": json(hooks),
-      ".codex-plugin/plugin.json": json({ name: manifest.name, version, hooks: "./hooks/hooks.json" }),
+      ".codex-plugin/plugin.json": json({ name: manifest.name, version, skills: "./skills/", hooks: "./hooks/hooks.json" }),
       "hooks/tool-names.json": json(toolNames),
       "hooks/preflight.py": await readFile(new URL("./codex-preflight.py", import.meta.url), "utf8"),
     },

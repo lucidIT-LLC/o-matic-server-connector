@@ -1,0 +1,82 @@
+{
+  "source": "o-MATIC Server 3.0.7 tools/list as exposed to this host's MCP connection on 2026-11-29 (session_tool_surface UNVERIFIED: re-read tools/list on the target tenant before packaging)",
+  "tools": [
+    {
+      "name": "connections_list",
+      "description": "Which connections this client was granted. An empty list is a real answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "omatic_guide",
+      "description": "Documentation this server hands out about itself. topic='operating' (default) is the operating guide: the full tool list, how to start a factory, how retrieval is governed, and what a refusal means. topic='architecture' is the architecture description in industry terms \u2014 the three-tier vector memory model, the embedding contract, hybrid retrieval by reciprocal rank fusion, the governance and grant model, the audit trail, and the known gaps. Read 'architecture' when you need to explain or evaluate this system rather than operate it. topic='slate' is the slate.ops/1 operation set: every operation slate_proposal_create accepts, its required and optional arguments, and every reason_code it can refuse with. Read 'slate' before composing a proposal. topic='templates' lists the page templates the server ships; 'project-headquarters' and 'server-closet' explain those two pages; 'upgrade' is the recipe book for a factory upgrade that did not come out clean. 'blueprint' is the factory Blueprint (how a factory is built, governed, certified, installed and upgraded); read it before changing a factory, 'blueprint-install-upgrade' before fixing an upgrade, and 'blueprint-cloud-startup' for the host-surface startup sequence (desk, cloud computer, workstation worker). 'blueprint-host-projections' states how gold persona masters project onto Cursor, Copilot, GrokBot, and stub hosts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "operating",
+              "architecture",
+              "slate",
+              "templates",
+              "project-headquarters",
+              "server-closet",
+              "upgrade",
+              "blueprint",
+              "blueprint-architecture",
+              "blueprint-acceptance-gate",
+              "blueprint-certification",
+              "blueprint-install-upgrade",
+              "blueprint-postgres",
+              "blueprint-components",
+              "blueprint-cloud-startup",
+              "blueprint-host-projections"
+            ],
+            "default": "operating"
+          }
+        }
+      }
+    },
+    {
+      "name": "module_status",
+      "description": "Read-only. Reports the add-on modules this server manages (installed, running, healthy, tier), which capabilities (document.extract, language.explain, language.advise) have a provider right now and why not when none does, and any module package discovery refused. The server detects modules by itself and works without any: with no module agent on the host it answers module_state=no_agent and every capability unavailable; if the agent exists but could not be asked it answers module_state=agent_unreachable (state NOT measured, not an all-clear). It starts and changes nothing. Reference: docs/MODULES.md.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "factory_web_status",
+      "description": "Read-only. Reports the active deployment version, a checksum recomputed fresh from disk (sha256 of a sorted per-file sha256 manifest, the same convention build/make-bundle.sh uses for the release tarball), the publish timestamp, the active path, and the rollback_target factory_web_rollback would move to (null if there is none). Never writes a file or the ledger.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection"
+        ]
+      }
+    },
+    {
+      "name": "db_health_snapshot",
+      "description": "Read-only pgvector/index/connection/vacuum health for a granted connection's own database, combined in ONE call: HNSW index utilization, backend/connection pressure, and per-table autovacuum/dead-tuple health. Distinct from observability_snapshot, which is unrelated Home-network Grafana/Prometheus monitoring, not database health. index_bloat reports physical HNSW index size (pg_relation_size, no extension required) rather than a pgstattuple page-bloat estimate: pgstattuple's index functions cover B-tree/GIN/HASH only, not HNSW, so installing it would not add HNSW bloat measurement -- confirmed against current PostgreSQL and pgvector documentation, not assumed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "connection": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "connection"
+        ]
+      }
+    }
+  ]
+}

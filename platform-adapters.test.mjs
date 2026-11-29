@@ -17,7 +17,7 @@ test("Codex native loader overlay declares one plugin-root hook path and preserv
   const result = await prepareCodexAdapter({ toolNames, version });
   const portable = JSON.parse(result.files["plugin.json"]);
   const native = JSON.parse(result.files[".codex-plugin/plugin.json"]);
-  assert.deepEqual(native, { name: portable.name, version: portable.version, hooks: "./hooks/hooks.json" });
+  assert.deepEqual(native, { name: portable.name, version: portable.version, skills: "./skills/", hooks: "./hooks/hooks.json" });
   assert.equal(portable.version, version);
   assert.equal(portable.extensions["com.openai"].hooks, "./hooks/hooks.json");
   assert.equal(path.posix.normalize(native.hooks), "hooks/hooks.json");
