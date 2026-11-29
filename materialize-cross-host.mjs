@@ -13,7 +13,7 @@ export const observedCodexToolNames = {
   mcp__codex_apps__o_matic_server_mcp_search: "search",
   mcp__codex_apps__o_matic_server_mcp_factory_query: "factory_query",
 };
-export const codexVersion = "1.2.0";
+export const codexVersion = "1.3.0";
 export const candidateVersion = "1.0.1-candidate.4";
 export const copilotZipSha256 = "0182aba3f9fed95ad1a9ab8e1d6bb0983d552c4903f8173ade5d8d89cb1fcc44";
 

@@ -41,7 +41,7 @@ test("manifests follow the current Codex layout and the Agent Plugins schema key
   assert.equal(compat.version, portable.version);
   assert.equal(compat.hooks, "./hooks/hooks.json");
   assert.equal(compat.skills, "./skills/");
-  for (const skill of ["probot-orchestrator", "fred-storage", "data-analyst", "omatic-routing-clamp"]) {
+  for (const skill of ["probot-orchestrator", "fred-storage", "data-analyst", "data-postgres-admin", "data-pgvector", "data-vector-rag", "data-sql-analytics", "omatic-routing-clamp"]) {
     assert.ok(existsSync(path.join(root, "skills", skill, "SKILL.md")), skill);
   }
 });

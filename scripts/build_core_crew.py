@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "source" / "core-crew"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 DEFAULT_MCP_URL = "https://factory.o-matic.ai/mcp"
 CLAUDE_MCP_NAME = "o-matic-server"
 CURSOR_MCP_NAME = "omatic-server"  # matches hosts/cursor/hooks/preflight.py default
@@ -37,6 +37,11 @@ SKILLS = {
     "probot": "probot-orchestrator",
     "fred": "fred-storage",
     "data": "data-analyst",
+}
+# Additional skills a role owns, shipped next to its role skill in every
+# crew-carrying package (source/core-crew/skills/<name>/SKILL.md).
+ROLE_SUPPORT_SKILLS = {
+    "data": ("data-postgres-admin", "data-pgvector", "data-vector-rag", "data-sql-analytics"),
 }
 REPLY_PREFIX = {"probot": "Probot:", "fred": "Fred:", "data": "Data:"}
 # Governance skills shipped with every crew-carrying package (not role skills).
@@ -342,6 +347,11 @@ def write_skills_and_agents(plugin_root: Path, gold: dict) -> None:
         if not (src / "SKILL.md").is_file():
             raise SystemExit(f"missing skill source {src / 'SKILL.md'}")
         copy_tree(src, plugin_root / "skills" / skill_dir)
+        for extra in ROLE_SUPPORT_SKILLS.get(name, ()):
+            extra_src = SOURCE / "skills" / extra
+            if not (extra_src / "SKILL.md").is_file():
+                raise SystemExit(f"missing support skill source {extra_src / 'SKILL.md'}")
+            copy_tree(extra_src, plugin_root / "skills" / extra)
         write(plugin_root / "agents" / f"{name}.md", agent_markdown(name, gold["agents"][name]))
     for skill_dir in GOVERNANCE_SKILLS:
         src = GOVERNANCE / "skills" / skill_dir
@@ -448,6 +458,8 @@ def write_codex_skills(root: Path) -> Path:
         shutil.rmtree(skills)
     for name in CORE_AGENTS:
         copy_tree(SOURCE / "skills" / SKILLS[name], skills / SKILLS[name])
+        for extra in ROLE_SUPPORT_SKILLS.get(name, ()):
+            copy_tree(SOURCE / "skills" / extra, skills / extra)
     for skill_dir in GOVERNANCE_SKILLS:
         copy_tree(GOVERNANCE / "skills" / skill_dir, skills / skill_dir)
     return skills
@@ -637,7 +649,21 @@ def write_manifest(root: Path, gold: dict, marketplace: str) -> dict:
         },
         "hosts": ["claude", "cursor"],
         "agents": list(CORE_AGENTS),
-        "skills": [SKILLS[name] for name in CORE_AGENTS],
+        "skills": [
+            skill
+            for name in CORE_AGENTS
+            for skill in (SKILLS[name], *ROLE_SUPPORT_SKILLS.get(name, ()))
+        ],
+        "support_skills": {
+            name: [
+                {
+                    "skill": extra,
+                    "sha256": sha256_bytes((SOURCE / "skills" / extra / "SKILL.md").read_bytes()),
+                }
+                for extra in extras
+            ]
+            for name, extras in ROLE_SUPPORT_SKILLS.items()
+        },
         "gold": {
             "schema": gold.get("schema"),
             "extracted_from": gold.get("extracted_from"),
