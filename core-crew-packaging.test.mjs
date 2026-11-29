@@ -18,7 +18,7 @@ test("core-crew builder outputs are committed, deterministic, and have no releas
 
 test("bundled Claude plugin carries crew skills, agents, and a user-set MCP URL", async () => {
   const plugin = await readJson("hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json");
-  assert.equal(plugin.version, "1.2.0");
+  assert.equal(plugin.version, "1.3.0");
   assert.equal(plugin.skills, "./skills/");
   assert.deepEqual(plugin.agents, ["./agents/probot.md", "./agents/fred.md", "./agents/data.md"]);
   assert.equal(plugin.mcpServers["o-matic-server"].url, "${user_config.server_url}");
@@ -41,11 +41,38 @@ test("fallback Claude crew plugin depends on the connection plugin and declares 
 
 test("bundled Cursor plugin carries skills, agents, hooks, and MCP", async () => {
   const plugin = await readJson("hosts/cursor/bundled/.cursor-plugin/plugin.json");
-  assert.equal(plugin.version, "1.2.0");
+  assert.equal(plugin.version, "1.3.0");
   assert.equal(plugin.skills, "./skills/");
   assert.equal(plugin.agents, "./agents/");
   assert.equal(plugin.hooks, "./hooks/hooks.json");
   assert.equal(plugin.mcpServers, "./mcp.json");
   const mcp = await readJson("hosts/cursor/bundled/mcp.json");
   assert.equal(mcp.mcpServers["omatic-server"].url, "${SERVER_URL}");
+});
+
+test("Data support skills ship next to data-analyst in every crew-carrying package", async () => {
+  const { createHash } = await import("node:crypto");
+  const support = ["data-postgres-admin", "data-pgvector", "data-vector-rag", "data-sql-analytics"];
+  const roots = [
+    "hosts/claude/bundled/omatic-server-connection/skills",
+    "hosts/claude/fallback/omatic-core-crew/skills",
+    "hosts/cursor/bundled/skills",
+    "hosts/cursor/fallback/omatic-core-crew/skills",
+    "hosts/codex/skills",
+  ];
+  const manifest = await readJson("hosts/CORE-CREW-MANIFEST.json");
+  for (const skill of support) {
+    const source = await readFile(path.join(here, "source/core-crew/skills", skill, "SKILL.md"));
+    const sha = createHash("sha256").update(source).digest("hex");
+    const text = source.toString("utf8");
+    assert.match(text, new RegExp(`^---\\nname: ${skill}\\ndescription: .+\\nowner_agent: data\\nversion: 1\\.0\\.0\\n---\\n`));
+    assert.equal(text.includes("<!--"), false, `${skill} carries no build comment`);
+    assert.ok(manifest.skills.includes(skill), `${skill} listed in CORE-CREW-MANIFEST`);
+    assert.equal(manifest.support_skills.data.find((s) => s.skill === skill).sha256, sha);
+    for (const root of roots) {
+      const shipped = await readFile(path.join(here, root, skill, "SKILL.md"));
+      assert.equal(createHash("sha256").update(shipped).digest("hex"), sha, `${root}/${skill}`);
+    }
+  }
+  assert.ok(manifest.skills.indexOf("data-analyst") < manifest.skills.indexOf("data-postgres-admin"));
 });

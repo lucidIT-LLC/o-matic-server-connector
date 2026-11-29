@@ -8,6 +8,10 @@ Canonical L1 role text for Probot, Fred, and Data, copied read-only from the arc
 
 The skill headers still name the Agency package and the persona version they were exported from. Those signatures are newer than the September 2026 server gold snapshot below. The skill files are the shipped role text.
 
+## Data support skills (1.3.0)
+
+`data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` (`ROLE_SUPPORT_SKILLS` in the builder). They are byte-identical to `skills/<name>/SKILL.md` in `lucidIT-LLC/o-matic-skills` at commit `930a5946` (PR #3). Change them there first, then copy them here and regenerate.
+
 ## Gold metadata
 
 `gold.public.json` is a public-safe extract of `lucidIT-LLC/o-matic-server` `tools/roster_gold.json` (exported 2026-09-28). It keeps identity, published persona version, archetypes, voice, character bible, and lane boundaries for Probot, Fred, and Data only.

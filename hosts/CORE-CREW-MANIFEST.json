@@ -1,6 +1,6 @@
 {
   "product": "o-MATIC Server Connection",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "status": "draft",
   "released": false,
   "marketplace": "bundled",
@@ -20,8 +20,32 @@
   "skills": [
     "probot-orchestrator",
     "fred-storage",
-    "data-analyst"
+    "data-analyst",
+    "data-postgres-admin",
+    "data-pgvector",
+    "data-vector-rag",
+    "data-sql-analytics"
   ],
+  "support_skills": {
+    "data": [
+      {
+        "skill": "data-postgres-admin",
+        "sha256": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595"
+      },
+      {
+        "skill": "data-pgvector",
+        "sha256": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18"
+      },
+      {
+        "skill": "data-vector-rag",
+        "sha256": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b"
+      },
+      {
+        "skill": "data-sql-analytics",
+        "sha256": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0"
+      }
+    ]
+  },
   "gold": {
     "schema": "omatic-core-crew-gold-public-v1",
     "extracted_from": {
@@ -68,7 +92,7 @@
     "cursorServerName": "omatic-server"
   },
   "files": {
-    "hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json": "e870aadb03c9249020532ad554c51c75c2b0eabfd8ad4396d6fe4c6bff4d3212",
+    "hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json": "d248ca43485df1f2799e2faf6bd5e0c9fdb532929bde8676d4b0094c5da69892",
     "hosts/claude/bundled/omatic-server-connection/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/claude/bundled/omatic-server-connection/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/claude/bundled/omatic-server-connection/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -76,6 +100,10 @@
     "hosts/claude/bundled/omatic-server-connection/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/claude/bundled/omatic-server-connection/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/claude/bundled/omatic-server-connection/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/claude/bundled/omatic-server-connection/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/claude/bundled/omatic-server-connection/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
     "hosts/claude/bundled/omatic-server-connection/skills/fred-storage/reference/read-intelligence.md": "5cf94f1547bdb1ee7aee7cbce75749a750c14af0e54d540c1453e98ebeaf1707",
@@ -93,8 +121,8 @@
     "hosts/claude/bundled/omatic-server-connection/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/claude/bundled/omatic-server-connection/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/claude/bundled/omatic-server-connection/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    "hosts/claude/fallback/omatic-server-connection/.claude-plugin/plugin.json": "508a983d56a0a3deca9668ec1843bb38c202c6b7d80e09278523e5ee2bd20a63",
-    "hosts/claude/fallback/omatic-core-crew/.claude-plugin/plugin.json": "44069dbfe912687f4c0dc9edf147c6ea16ea01969b936b62d4d346f2dddac3b2",
+    "hosts/claude/fallback/omatic-server-connection/.claude-plugin/plugin.json": "9873a38066d8b4be1091f7f8aa55add5547f57a72d4e10457157c64d4afdcf80",
+    "hosts/claude/fallback/omatic-core-crew/.claude-plugin/plugin.json": "28a954f8c261e0262af7d1342128e99bebd8625aa7eb790e070ec367dca41f77",
     "hosts/claude/fallback/omatic-core-crew/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/claude/fallback/omatic-core-crew/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/claude/fallback/omatic-core-crew/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -102,6 +130,10 @@
     "hosts/claude/fallback/omatic-core-crew/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/claude/fallback/omatic-core-crew/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/claude/fallback/omatic-core-crew/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/claude/fallback/omatic-core-crew/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/claude/fallback/omatic-core-crew/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
     "hosts/claude/fallback/omatic-core-crew/skills/fred-storage/reference/read-intelligence.md": "5cf94f1547bdb1ee7aee7cbce75749a750c14af0e54d540c1453e98ebeaf1707",
@@ -119,7 +151,7 @@
     "hosts/claude/fallback/omatic-core-crew/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/claude/fallback/omatic-core-crew/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/claude/fallback/omatic-core-crew/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    "hosts/cursor/bundled/.cursor-plugin/plugin.json": "fb489fe813af84d5367a8f20b0e1660810bc0398cc8acfa43aa39162bfa1ddbf",
+    "hosts/cursor/bundled/.cursor-plugin/plugin.json": "ad7a98322081d2fbd15146f5c45a3088ad343c3d1b32d8b6d2458edd251862f0",
     "hosts/cursor/bundled/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/cursor/bundled/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/cursor/bundled/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -130,6 +162,10 @@
     "hosts/cursor/bundled/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/cursor/bundled/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/cursor/bundled/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
+    "hosts/cursor/bundled/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
+    "hosts/cursor/bundled/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
+    "hosts/cursor/bundled/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/cursor/bundled/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/cursor/bundled/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/cursor/bundled/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
     "hosts/cursor/bundled/skills/fred-storage/reference/read-intelligence.md": "5cf94f1547bdb1ee7aee7cbce75749a750c14af0e54d540c1453e98ebeaf1707",
@@ -147,11 +183,11 @@
     "hosts/cursor/bundled/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/cursor/bundled/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/cursor/bundled/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    "hosts/cursor/fallback/omatic-server-connection/.cursor-plugin/plugin.json": "e3f4ccfb635c0a98c491fd541a62692b195460778090fd042576354f6f687967",
+    "hosts/cursor/fallback/omatic-server-connection/.cursor-plugin/plugin.json": "5b175ecc61d81834157dbb7d86b8cce914dfe27b529e5a77dad463c056b6e6ae",
     "hosts/cursor/fallback/omatic-server-connection/hooks/hooks.json": "11d4f9a5a15960530a5a414796d72820c069903bfe4b479496052bd39dbd1afe",
     "hosts/cursor/fallback/omatic-server-connection/hooks/preflight.py": "2bf4c873fa07e0a7ace2d40384b3fbe8dfd9cc2b504af5727ab32ca6bf615895",
     "hosts/cursor/fallback/omatic-server-connection/mcp.json": "79b7ff5bb57f93e088e87445ca7b10a5dd83a09240fa275911519020748d2046",
-    "hosts/cursor/fallback/omatic-core-crew/.cursor-plugin/plugin.json": "03037698445e54e3a770dc6543448c6eefec770167736fbfb079ad689e89edb3",
+    "hosts/cursor/fallback/omatic-core-crew/.cursor-plugin/plugin.json": "204e571c81e9acd2cb783b01c11e18ff951c37997740c66ed455246cb9d768a8",
     "hosts/cursor/fallback/omatic-core-crew/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/cursor/fallback/omatic-core-crew/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/cursor/fallback/omatic-core-crew/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -159,6 +195,10 @@
     "hosts/cursor/fallback/omatic-core-crew/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/cursor/fallback/omatic-core-crew/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/cursor/fallback/omatic-core-crew/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/cursor/fallback/omatic-core-crew/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/cursor/fallback/omatic-core-crew/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
     "hosts/cursor/fallback/omatic-core-crew/skills/fred-storage/reference/read-intelligence.md": "5cf94f1547bdb1ee7aee7cbce75749a750c14af0e54d540c1453e98ebeaf1707",
@@ -180,6 +220,10 @@
     "hosts/codex/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/codex/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/codex/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
+    "hosts/codex/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
+    "hosts/codex/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
+    "hosts/codex/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/codex/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/codex/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/codex/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
     "hosts/codex/skills/fred-storage/reference/read-intelligence.md": "5cf94f1547bdb1ee7aee7cbce75749a750c14af0e54d540c1453e98ebeaf1707",
@@ -197,7 +241,7 @@
     "hosts/codex/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/codex/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/codex/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    ".claude-plugin/marketplace.json": "6ce1d0d940900e7a05b42428a0b137c80c655f3aae7869d835b7d904fca254b6",
-    ".cursor-plugin/marketplace.json": "fb42fd28029c286586706c89c5631305b53667f333fdbb32e8db769f132001b0"
+    ".claude-plugin/marketplace.json": "efe4dfa83899b453fd9dab2172c22a4f34ec674ee47ea819adb43bfc85116633",
+    ".cursor-plugin/marketplace.json": "6a29516bb1d15badf9bcfc82f940469a58def9f9c474395cf58d687ef3639c37"
   }
 }

@@ -93,7 +93,7 @@
         "notHostUniqueForks": true
       },
       "acceptance": "pending",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "coverage": "Declared startup/search/factory_query argument shape and existing narrow SELECT classifier only. Generic SQL mutations refused: no exact-SQL approval bridge exists. SELECT-function purity is not proven. Server validates proof authenticity, expiry and scope. No proof cache or identity inference. Other tool aliases, including owner DDL, are uncovered and remain subject to actual host/Server policy."
     },
     "grok": {

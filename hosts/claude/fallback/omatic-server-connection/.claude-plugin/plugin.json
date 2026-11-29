@@ -1,7 +1,7 @@
 {
   "name": "omatic-server-connection",
   "displayName": "o-MATIC Server Connection",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "o-MATIC Server Connection: reuses the host's OAuth/SSO to reach an existing o-MATIC Server over MCP (cloud default, or an operator-entered on-prem URL). It does not create a Server, dispatch agents, or change authentication.",
   "author": {
     "name": "LucidIT, LLC",
