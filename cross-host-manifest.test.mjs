@@ -24,7 +24,8 @@ test("cross-host manifest names every required host and one plugin projects agen
   // workflow hostContracts.acceptance remains pending = live host acceptance, not packaging declaration
   assert.equal(hostContracts["m365-copilot"].acceptance, "pending");
   assert.equal(manifest.hosts.grok.localAdapter, false);
-  assert.equal(manifest.hosts.grok.component, null);
+  assert.match(manifest.hosts.grok.component, /omatic-routing-clamp/);
+  assert.equal(manifest.hosts.grok.localAdapter, false);
   assert.match(manifest.wholeProductIsNot, /host projections of the same plugin/);
   assert.equal(hostContracts.grok.localAdapter, false);
   assert.equal(hostContracts.codex.acceptance, "pending");

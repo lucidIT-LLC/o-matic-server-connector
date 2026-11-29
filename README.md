@@ -20,7 +20,9 @@
 
 This repository is the public source for the Server **connection** plugin. It does **not** replace o-MATIC Server, invent factory grants, ship credentials, or claim workflow completion while Server workflow bindings remain unbound.
 
-**Core-crew 1.1.0 (draft, unreleased).** Claude and Cursor packages are generated from a public-safe gold extract plus the Probot, Fred, and Data skills (`scripts/build_core_crew.py`). The default marketplace layout is one plugin, `omatic-server-connection`, that includes the Server MCP connection and the core crew. A two-plugin fallback already lives under `hosts/*/fallback/`; switch the published marketplace with `--marketplace fallback` if a hosted Claude host skips the bundled plugin. OpenClaw remains at candidate `1.0.1-candidate.4` in this cut. See [docs/HOSTED-CLAUDE-INSTALL-TEST.md](docs/HOSTED-CLAUDE-INSTALL-TEST.md). Draft install from this branch: `/plugin marketplace add lucidIT-LLC/o-matic-server-connector#carver/core-crew-bundle-1.1.0`, then `/plugin install omatic-server-connection --marketplace lucidIT-LLC/o-matic-server-connector`.
+**1.2.0: host components.** Grok Bot gets the `omatic-routing-clamp` skill (specialist work must arrive through `kernel_delegate` to a live roster role; refusal proof in `hosts/grok/`). Codex ships its plugin with generated `skills/` and a fixture-proven PreToolUse preflight. Microsoft 365 Copilot gets a read-only declarative agent with pinned tools (`hosts/copilot/declarative-agent/`). See `CHANGELOG.md` for what is proven and what is still a host or tenant step.
+
+**Core-crew 1.1.0.** Claude and Cursor packages are generated from a public-safe gold extract plus the Probot, Fred, and Data skills (`scripts/build_core_crew.py`). The default marketplace layout is one plugin, `omatic-server-connection`, that includes the Server MCP connection and the core crew. A two-plugin fallback already lives under `hosts/*/fallback/`; switch the published marketplace with `--marketplace fallback` if a hosted Claude host skips the bundled plugin. OpenClaw remains at candidate `1.0.1-candidate.4` in this cut. See [docs/HOSTED-CLAUDE-INSTALL-TEST.md](docs/HOSTED-CLAUDE-INSTALL-TEST.md). Draft install from this branch: `/plugin marketplace add lucidIT-LLC/o-matic-server-connector#carver/core-crew-bundle-1.1.0`, then `/plugin install omatic-server-connection --marketplace lucidIT-LLC/o-matic-server-connector`.
 
 ## What it does
 
@@ -40,11 +42,11 @@ One product, host-specific packaging (see `docs/PRODUCT-CONTRACT.md`, `hosts/PLU
 |---|---|---|---|
 | **OpenClaw** | Root package (`openclaw.plugin.json`, `dist-runtime/index.js`, …) | `AGENTS.md` / `SOUL.md` / `IDENTITY.md` / `USER.md` | Native install/reload verified on Jimmy’s Mac at candidate.4 (doctor may warn on archive provenance) |
 | **Hermes** | `hosts/hermes/` | `AGENTS.md` / `HERMES.md` / `SOUL.md` from gold | **OF-90 packaging declared**; live packs + Hermes smoke pending (`hosts/hermes/ACCEPTANCE.md`) |
-| **Claude** | `.claude-plugin/marketplace.json` + `hosts/claude/` (1.1.0 draft) | plugin skills + agents from gold | Package generated; hosted install test not yet run ([docs/HOSTED-CLAUDE-INSTALL-TEST.md](docs/HOSTED-CLAUDE-INSTALL-TEST.md)) |
-| **Cursor** | `hosts/cursor/` hooks plus `hosts/cursor/bundled/` 1.1.0 plugin (draft) | Cursor agents + `SKILL.md` + method cards | Mac hooks load + MCP `startup` READY measured; Desktop `beforeMCPExecution` on Project-agent MCP path not intercepted |
-| **Microsoft 365 Copilot** | `hosts/copilot/` zip + SKILL/agent projection | Agent Skills / declarative packages from gold | **Same plugin**; **OF-90 packaging declared**; tenant upload + gold packs pending (`hosts/copilot/ACCEPTANCE.md`) |
-| **Codex / ChatGPT** | `hosts/codex/` | plugin + agent projection | Candidate packaging; native hook trust / live refusal pending |
-| **Grok** | `hosts/grok/MCP-SETUP.json` | MCP + Bot/paste from gold | MCP URL; `clientEnforcement: false` |
+| **Claude** | `.claude-plugin/marketplace.json` + `hosts/claude/` (1.2.0) | plugin skills + agents from gold | Package generated; hosted install test not yet run ([docs/HOSTED-CLAUDE-INSTALL-TEST.md](docs/HOSTED-CLAUDE-INSTALL-TEST.md)) |
+| **Cursor** | `hosts/cursor/` hooks plus `hosts/cursor/bundled/` 1.2.0 plugin | Cursor agents + `SKILL.md` + method cards | Mac hooks load + MCP `startup` READY measured; Desktop `beforeMCPExecution` on Project-agent MCP path not intercepted |
+| **Microsoft 365 Copilot** | `hosts/copilot/omatic-governance-copilot-agent-1.2.0.zip` (read-only declarative agent) + legacy connector zip | Declarative agent v1.9 + pinned MCP plugin v2.4 | **Same plugin**; schema-valid and contract-tested offline; tenant upload + signed-in run pending (`hosts/copilot/ACCEPTANCE.md`) |
+| **Codex / ChatGPT** | `hosts/codex/` | plugin + generated `skills/` | Hook refusal proven against Codex PreToolUse wire format (`codex-host.test.mjs`); native install, `/hooks` trust and live refusal pending |
+| **Grok Bot** | `hosts/cursor/bundled` plugin + `hosts/grok/` | skills (incl. `omatic-routing-clamp`) | Self-check skill + refusal proof (`hosts/grok/prove-refusal.sh`); no plugin hooks on Grok Bot, Server enforces |
 
 Required agent-doc hosts that must not be left empty: **OpenClaw, Hermes, Copilot, Cursor** (`hosts/agents/DOC-STANDARDS.json`).
 

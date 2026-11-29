@@ -17,7 +17,7 @@ test("Codex native loader overlay declares one plugin-root hook path and preserv
   const result = await prepareCodexAdapter({ toolNames, version });
   const portable = JSON.parse(result.files["plugin.json"]);
   const native = JSON.parse(result.files[".codex-plugin/plugin.json"]);
-  assert.deepEqual(native, { name: portable.name, version: portable.version, hooks: "./hooks/hooks.json" });
+  assert.deepEqual(native, { name: portable.name, version: portable.version, skills: "./skills/", hooks: "./hooks/hooks.json" });
   assert.equal(portable.version, version);
   assert.equal(portable.extensions["com.openai"].hooks, "./hooks/hooks.json");
   assert.equal(path.posix.normalize(native.hooks), "hooks/hooks.json");
@@ -53,6 +53,7 @@ test("Codex requires actual names and version; prepares no connection or authent
 test("Codex native app aliases preserve legacy coverage and refuse malformed or multistatement read input", async () => {
   const result = await prepareCodexAdapter({ toolNames, version });
   const base = new URL("./build-workspaces/", import.meta.url);
+  await mkdir(base, { recursive: true }); // gitignored; absent on a fresh clone
   const root = await mkdtemp(path.join(base.pathname, "codex native alias test "));
   for (const [name, body] of Object.entries(result.files)) {
     await mkdir(path.dirname(path.join(root, name)), { recursive: true });
@@ -88,6 +89,7 @@ test("Codex native app aliases preserve legacy coverage and refuse malformed or 
 test("Codex packaged source executes from a spaced plugin root: denies malformed input without rewrite or proof state", async () => {
   const result = await prepareCodexAdapter({ toolNames, version });
   const base = new URL("./build-workspaces/", import.meta.url);
+  await mkdir(base, { recursive: true }); // gitignored; absent on a fresh clone
   await mkdir(base, { recursive: true });
   const root = await mkdtemp(path.join(base.pathname, "codex adapter test "));
   for (const [name, body] of Object.entries(result.files)) {
@@ -134,6 +136,7 @@ test("M365 connection scope does not require disabled receipts; existing worker 
 test("Codex SQL baseline refuses well-shaped generic writes and permits the narrow bounded read without rewriting", async () => {
   const result = await prepareCodexAdapter({ toolNames, version });
   const base = new URL("./build-workspaces/", import.meta.url);
+  await mkdir(base, { recursive: true }); // gitignored; absent on a fresh clone
   await mkdir(base, { recursive: true });
   const root = await mkdtemp(path.join(base.pathname, "codex sql refusal test "));
   for (const [name, body] of Object.entries(result.files)) {

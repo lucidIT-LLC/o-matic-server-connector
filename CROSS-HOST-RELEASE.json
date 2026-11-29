@@ -11,7 +11,7 @@
     "projection": "Plugin projects agents/skills into every host agent-doc standard; no host-unique forks."
   },
   "wholeProductIsNot": "No single host archive is the whole product. OpenClaw tarball, Copilot zip, Cursor hooks, and Hermes context files are host projections of the same plugin.",
-  "liveInstall": "partial \u2014 OpenClaw and Cursor Mac smoke measured separately; Copilot/Hermes acceptance pending",
+  "liveInstall": "partial — OpenClaw and Cursor Mac smoke measured separately; Copilot/Hermes acceptance pending",
   "hosts": {
     "openclaw": {
       "component": "plugin-only-candidate index.mjs plus sql-classify.mjs and peer-memory.mjs",
@@ -37,27 +37,33 @@
       "doesNot": "create a Cursor-only connector fork"
     },
     "codex": {
-      "component": "codex-adapter.mjs and codex-preflight.py",
+      "component": "hosts/codex plugin: codex-adapter.mjs output + codex-preflight.py PreToolUse hook + generated skills/",
       "pluginId": "omatic-governance",
       "acceptance": "pending",
       "prepares": "plugin.json, hooks.json, and preflight.py when observed canonical hook names and a source version are supplied",
-      "doesNot": "install hooks, validate the plugin schema on a Codex host, or prove a live refusal"
+      "doesNot": "prove a native Codex refusal: needs a signed-in Codex with the plugin installed and its hook trusted via /hooks",
+      "proven": "fixture: exact hooks.json command refuses Codex PreToolUse wire-format payloads (exit 2) and permits a clean guarded read (codex-host.test.mjs)"
     },
     "m365-copilot": {
-      "component": "m365-adapter.mjs + hosts/copilot zip projection",
+      "component": "hosts/copilot/declarative-agent: read-only declarative agent (DA v1.9, plugin v2.4, pinned RemoteMCPServer tools) built by scripts/build_copilot_agent.py",
       "pluginId": "omatic-governance",
       "agentDocStandard": "m365-copilot",
       "acceptance": "packaging_declared",
       "prepares": "an existing RemoteMCPServer manifest offline",
-      "doesNot": "sign in, register workers, invent a Copilot-only fork, or validate a tenant package"
+      "doesNot": "sign in, upload to a tenant, register workers, or prove a live Copilot call",
+      "artifact": "hosts/copilot/omatic-governance-copilot-agent-1.2.0.zip",
+      "proven": "offline: schema-valid, deterministic, read-only contract (copilot-contract.mjs) passes; legacy 0.1.7 dynamic-discovery zip is flagged"
     },
     "grok": {
-      "component": null,
+      "component": "omatic-routing-clamp skill (routing-clamp.mjs + scripts/clamp.mjs) shipped in the Cursor-format plugin that Grok Bot installs from Connect apps",
       "pluginId": "omatic-governance",
       "acceptance": "pending",
       "connection": "remote MCP URL only",
       "localAdapter": false,
-      "doesNot": "intercept a chat turn that never calls the Server, hold a startup proof, or invent a Grok-only agent fork"
+      "doesNot": "intercept a chat turn that never calls the Server, hold a startup proof, or invent a Grok-only agent fork",
+      "componentPath": "hosts/cursor/bundled/skills/omatic-routing-clamp",
+      "clientEnforcement": "self-check skill; Grok Bot documents no installable tool hooks",
+      "serverPairing": "o-matic-server kernel_delegate/kernel_return live-roster patch (active|opt_in), delivered separately"
     }
   },
   "unsupported": [

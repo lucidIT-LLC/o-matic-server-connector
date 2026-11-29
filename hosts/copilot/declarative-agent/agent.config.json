@@ -1,0 +1,41 @@
+{
+  "appId": "3f6c2a5e-8d41-4b7a-9c0e-5a2b7d9e1f40",
+  "version": "1.2.0",
+  "mcpServerUrl": "https://factory.o-matic.ai/mcp",
+  "oauthReferenceId": "MmEyNzdiN2UtMzMwYi00MDBlLTgwYmYtNWE5MDZmYzVkNTkxIyNiZWFjMWU2MC00MjgyLTRkM2MtYjNmZS1mOTI5YjJjN2ViMWE=",
+  "pinnedTools": [
+    "connections_list",
+    "omatic_guide",
+    "module_status",
+    "factory_web_status",
+    "db_health_snapshot"
+  ],
+  "forbiddenTools": [
+    "startup",
+    "factory_query",
+    "search",
+    "embed_query",
+    "factory_owner_ddl",
+    "kernel_session_open",
+    "kernel_delegate",
+    "kernel_return",
+    "kernel_plan_update",
+    "work_claim_acquire",
+    "work_claim_release",
+    "persona_attest",
+    "roster_attest",
+    "roster_verify_handoff",
+    "capability_request",
+    "module_install",
+    "module_uninstall",
+    "factory_web_publish",
+    "factory_web_rollback",
+    "mom_signal_append",
+    "ocr_folder_process",
+    "ladder_pull",
+    "retrieval_tune",
+    "slate_*",
+    "proposal_vault_*"
+  ],
+  "note": "referenceId is the existing OAuthPluginVault registration id from omatic-server-0.1.7-mcp.zip (an id, not a secret; Microsoft stores only the id in the manifest). Rebuild with another id for a customer tenant."
+}

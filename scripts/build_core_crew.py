@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "source" / "core-crew"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DEFAULT_MCP_URL = "https://factory.o-matic.ai/mcp"
 CLAUDE_MCP_NAME = "o-matic-server"
 CURSOR_MCP_NAME = "omatic-server"  # matches hosts/cursor/hooks/preflight.py default
@@ -39,6 +39,9 @@ SKILLS = {
     "data": "data-analyst",
 }
 REPLY_PREFIX = {"probot": "Probot:", "fred": "Fred:", "data": "Data:"}
+# Governance skills shipped with every crew-carrying package (not role skills).
+GOVERNANCE = REPO / "source" / "governance"
+GOVERNANCE_SKILLS = ("omatic-routing-clamp",)
 
 # Public-safe keys allowed in gold.public.json agent records.
 GOLD_AGENT_KEYS = frozenset({
@@ -340,6 +343,11 @@ def write_skills_and_agents(plugin_root: Path, gold: dict) -> None:
             raise SystemExit(f"missing skill source {src / 'SKILL.md'}")
         copy_tree(src, plugin_root / "skills" / skill_dir)
         write(plugin_root / "agents" / f"{name}.md", agent_markdown(name, gold["agents"][name]))
+    for skill_dir in GOVERNANCE_SKILLS:
+        src = GOVERNANCE / "skills" / skill_dir
+        if not (src / "SKILL.md").is_file():
+            raise SystemExit(f"missing governance skill source {src / 'SKILL.md'}")
+        copy_tree(src, plugin_root / "skills" / skill_dir)
 
 
 def write_cursor_hooks(plugin_root: Path) -> None:
@@ -429,6 +437,20 @@ def write_cursor_bundled(root: Path, gold: dict) -> Path:
     write_cursor_hooks(plugin)
     write_skills_and_agents(plugin, gold)
     return plugin
+
+
+def write_codex_skills(root: Path) -> Path:
+    """Codex discovers a plugin's root skills/ directory without a manifest field
+    (developers.openai.com/plugins/build/plugins). Hooks and manifests in
+    hosts/codex/ stay hand-reviewed; only skills/ is generated."""
+    skills = root / "hosts" / "codex" / "skills"
+    if skills.exists():
+        shutil.rmtree(skills)
+    for name in CORE_AGENTS:
+        copy_tree(SOURCE / "skills" / SKILLS[name], skills / SKILLS[name])
+    for skill_dir in GOVERNANCE_SKILLS:
+        copy_tree(GOVERNANCE / "skills" / skill_dir, skills / skill_dir)
+    return skills
 
 
 def write_cursor_fallback(root: Path, gold: dict) -> tuple[Path, Path]:
@@ -576,6 +598,7 @@ GENERATED_TREES = [
     "hosts/cursor/bundled",
     f"hosts/cursor/fallback/{PLUGIN_CONNECTION}",
     f"hosts/cursor/fallback/{PLUGIN_CREW}",
+    "hosts/codex/skills",
     ".claude-plugin/marketplace.json",
     ".cursor-plugin/marketplace.json",
     "hosts/CORE-CREW-MANIFEST.json",
@@ -638,6 +661,7 @@ def build(root: Path, marketplace: str) -> dict:
     write_claude_fallback(root, gold)
     write_cursor_bundled(root, gold)
     write_cursor_fallback(root, gold)
+    write_codex_skills(root)
     write(root / ".claude-plugin" / "marketplace.json", dump(claude_marketplace(marketplace)))
     write(root / ".cursor-plugin" / "marketplace.json", dump(cursor_marketplace(marketplace)))
     return write_manifest(root, gold, marketplace)

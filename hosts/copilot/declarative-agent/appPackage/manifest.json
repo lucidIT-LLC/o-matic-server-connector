@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "1.2.0",
+  "id": "3f6c2a5e-8d41-4b7a-9c0e-5a2b7d9e1f40",
+  "developer": {
+    "name": "lucidIT, LLC (o-MATIC)",
+    "websiteUrl": "https://lucidit.io",
+    "privacyUrl": "https://lucidit.io/privacy",
+    "termsOfUseUrl": "https://lucidit.io/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "o-MATIC Factory Reader",
+    "full": "o-MATIC Factory Reader (read-only) for Microsoft 365 Copilot"
+  },
+  "description": {
+    "short": "Read-only o-MATIC factory reader with pinned tools.",
+    "full": "Read-only o-MATIC factory reader for Microsoft 365 Copilot. Uses five pinned, read-only o-MATIC Server tools over the existing Entra SSO connection and reads only the first factory granted to the signed-in user. It never takes a startup reading, runs SQL or search, or writes anything."
+  },
+  "accentColor": "#00B5AD",
+  "validDomains": [
+    "factory.o-matic.ai"
+  ],
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "omaticFactoryReader",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  }
+}
