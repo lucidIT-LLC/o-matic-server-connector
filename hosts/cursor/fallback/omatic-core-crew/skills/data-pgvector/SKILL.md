@@ -17,7 +17,7 @@ Labels: **Verified** (source code, live schema or live read-only query), **Vendo
   - The `build` workflow at tag v0.8.7 runs `make installcheck` and `make prove_installcheck` against Postgres 19 and 20 on ubuntu-26.04 (https://github.com/pgvector/pgvector/blob/v0.8.7/.github/workflows/build.yml). The CI run results for the tag were not retrieved.
   - The README's install steps use PostgreSQL 19 paths (`postgresql-server-dev-19`, `/Library/PostgreSQL/19`, Docker tag `pg19-trixie`) (https://github.com/pgvector/pgvector#installation).
   - The changelog has no "Added support for Postgres 19" line (0.8.1 had one for Postgres 18 rc1).
-  - Verified live: the lucidIT factory database reports `server_version` 19.0 with `vector` extension version 0.8.7.
+  - Verify the target database's `server_version` and installed `vector` extension version before proceeding.
 - **pgvector is not a trusted extension.** `vector.control` at v0.8.7 contains `comment`, `default_version = '0.8.7'`, `module_pathname` and `relocatable = true`, and no `trusted` line (https://github.com/pgvector/pgvector/blob/v0.8.7/vector.control). An untrusted extension needs the privileges to create its objects, often superuser (https://www.postgresql.org/docs/current/sql-createextension.html). `CREATE EXTENSION vector` therefore goes through an owner or admin path: o-MATIC `factory_owner_ddl`, or a host admin.
 - Fixes worth knowing (changelog): 0.8.2 (February 25, 2026) buffer overflow in parallel HNSW builds; 0.8.3 (June 17, 2026) possible index corruption during HNSW vacuuming; 0.8.4 (June 30, 2026) `hnsw graph not repaired` error during HNSW vacuuming; 0.8.6 (July 29, 2026) IVFFlat build overflow on 32-bit and nested-loop scan memory; 0.8.7 buffer overflow in IVFFlat builds. Judgment: require at least 0.8.7.
 
@@ -121,4 +121,4 @@ Writes include DDL and DML, data-modifying CTEs, `COPY FROM`, `CREATE`/`DROP`/`R
 - **OPEN:** a path for `CREATE INDEX CONCURRENTLY`, `REINDEX INDEX CONCURRENTLY` and `VACUUM` on factory DBs (no o-MATIC tool can run them).
 - **OPEN:** per-query `SET LOCAL` tuning and the exact-versus-approximate recall check through any reviewed MCP tool.
 - **OPEN:** pgvector 0.9.0 has no release date; it adds async I/O and vacuum progress for indexes and drops Postgres 13 and 14 (changelog).
-- **OPEN:** CI results for the v0.8.7 tag on Postgres 19 were not retrieved; support rests on the workflow config, the README and the live lucidIT install.
+- **OPEN:** CI results for the v0.8.7 tag on PostgreSQL 19 were not retrieved; verify compatibility for the target installation.

@@ -2,6 +2,10 @@
 
 All times America/New_York.
 
+## Unreleased
+
+- Use synthetic support-skill examples, validate public source digests before packaging, and align SQL guidance with supported hosts.
+
 ## 1.3.0 (2026-11-29)
 
 Data's four support skills ship next to `data-analyst`. OpenClaw stays at
@@ -11,8 +15,7 @@ unchanged at 1.2.0.
 ### Added
 - **Data support skills** `data-postgres-admin`, `data-pgvector`,
   `data-vector-rag` and `data-sql-analytics` (each `owner_agent: data`,
-  `version: 1.0.0`) in `source/core-crew/skills/`, byte-identical to
-  `lucidIT-LLC/o-matic-skills` PR #3 (merge commit `930a5946`). The builder's
+  `version: 1.0.0`) in `source/core-crew/skills/`, curated for public distribution. The builder's
   `ROLE_SUPPORT_SKILLS` copies them into every crew-carrying Claude, Cursor and
   Codex package; `hosts/CORE-CREW-MANIFEST.json` lists them under `skills` and
   records their sha256 under `support_skills`.

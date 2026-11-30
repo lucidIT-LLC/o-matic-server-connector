@@ -82,6 +82,28 @@ def copy_tree(src: Path, dest: Path) -> None:
     shutil.copytree(src, dest)
 
 
+# Public support skills are reviewed derivatives, not raw private exports.
+# Update a pin only after reviewing the exact public content and examples.
+PUBLIC_SUPPORT_SHA256 = {
+    "data-postgres-admin": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67",
+    "data-pgvector": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036",
+    "data-vector-rag": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
+    "data-sql-analytics": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5",
+}
+
+
+def verify_public_support_sources() -> None:
+    expected = {skill for roles in ROLE_SUPPORT_SKILLS.values() for skill in roles}
+    if set(PUBLIC_SUPPORT_SHA256) != expected:
+        raise SystemExit("public support-skill review pins do not match the package inventory")
+    for skill, digest in PUBLIC_SUPPORT_SHA256.items():
+        folder = SOURCE / "skills" / skill
+        doc = folder / "SKILL.md"
+        if (folder.is_symlink() or not folder.is_dir() or set(folder.iterdir()) != {doc}
+                or doc.is_symlink() or not doc.is_file() or sha256_bytes(doc.read_bytes()) != digest):
+            raise SystemExit(f"unreviewed public support-skill content for {skill}; review and sanitize before building")
+
+
 def load_gold() -> dict:
     path = SOURCE / "gold.public.json"
     gold = json.loads(path.read_text())
@@ -682,6 +704,7 @@ def write_manifest(root: Path, gold: dict, marketplace: str) -> dict:
 
 
 def build(root: Path, marketplace: str) -> dict:
+    verify_public_support_sources()
     gold = load_gold()
     write_claude_bundled(root, gold)
     write_claude_fallback(root, gold)
