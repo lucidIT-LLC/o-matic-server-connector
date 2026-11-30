@@ -1,6 +1,6 @@
 {
   "product": "o-MATIC Server Connection",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "status": "draft",
   "released": false,
   "marketplace": "bundled",
@@ -92,7 +92,7 @@
     "cursorServerName": "omatic-server"
   },
   "files": {
-    "hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json": "d248ca43485df1f2799e2faf6bd5e0c9fdb532929bde8676d4b0094c5da69892",
+    "hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json": "16d32251e5f8127e9b3b4c12d942cebbd41185de5dccfbe2435cc278b1e2fcca",
     "hosts/claude/bundled/omatic-server-connection/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/claude/bundled/omatic-server-connection/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/claude/bundled/omatic-server-connection/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -121,8 +121,8 @@
     "hosts/claude/bundled/omatic-server-connection/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/claude/bundled/omatic-server-connection/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/claude/bundled/omatic-server-connection/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    "hosts/claude/fallback/omatic-server-connection/.claude-plugin/plugin.json": "9873a38066d8b4be1091f7f8aa55add5547f57a72d4e10457157c64d4afdcf80",
-    "hosts/claude/fallback/omatic-core-crew/.claude-plugin/plugin.json": "28a954f8c261e0262af7d1342128e99bebd8625aa7eb790e070ec367dca41f77",
+    "hosts/claude/fallback/omatic-server-connection/.claude-plugin/plugin.json": "80eb00679e5848a0245342276a98a8508413af31b37141549fbc2871bc83442b",
+    "hosts/claude/fallback/omatic-core-crew/.claude-plugin/plugin.json": "b91b980b825ead725964ef30efb9f985450b9f179c295e42955fc7631f7cd778",
     "hosts/claude/fallback/omatic-core-crew/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/claude/fallback/omatic-core-crew/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/claude/fallback/omatic-core-crew/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -151,13 +151,13 @@
     "hosts/claude/fallback/omatic-core-crew/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/claude/fallback/omatic-core-crew/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/claude/fallback/omatic-core-crew/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    "hosts/cursor/bundled/.cursor-plugin/plugin.json": "ad7a98322081d2fbd15146f5c45a3088ad343c3d1b32d8b6d2458edd251862f0",
+    "hosts/cursor/bundled/.cursor-plugin/plugin.json": "57e50bd579cac4133fb2e525c8b17649c838d719462b6ba32f1ed557a66252fe",
     "hosts/cursor/bundled/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/cursor/bundled/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/cursor/bundled/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
     "hosts/cursor/bundled/hooks/hooks.json": "11d4f9a5a15960530a5a414796d72820c069903bfe4b479496052bd39dbd1afe",
     "hosts/cursor/bundled/hooks/preflight.py": "2bf4c873fa07e0a7ace2d40384b3fbe8dfd9cc2b504af5727ab32ca6bf615895",
-    "hosts/cursor/bundled/mcp.json": "79b7ff5bb57f93e088e87445ca7b10a5dd83a09240fa275911519020748d2046",
+    "hosts/cursor/bundled/mcp.json": "04cb7a76a4b2b2ba704714b63e0683c321454cafe387bf830784568d39254263",
     "hosts/cursor/bundled/skills/data-analyst/SKILL.md": "c5756a9b138045e14e130ef9c1b10e4a6e7ca6c57db19352eff24878cef81066",
     "hosts/cursor/bundled/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/cursor/bundled/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
@@ -183,11 +183,11 @@
     "hosts/cursor/bundled/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/cursor/bundled/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/cursor/bundled/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    "hosts/cursor/fallback/omatic-server-connection/.cursor-plugin/plugin.json": "5b175ecc61d81834157dbb7d86b8cce914dfe27b529e5a77dad463c056b6e6ae",
+    "hosts/cursor/fallback/omatic-server-connection/.cursor-plugin/plugin.json": "e5532240e09501c9a2764e73b58615784456a3e7a5fcf115036cb2ca7d7ba302",
     "hosts/cursor/fallback/omatic-server-connection/hooks/hooks.json": "11d4f9a5a15960530a5a414796d72820c069903bfe4b479496052bd39dbd1afe",
     "hosts/cursor/fallback/omatic-server-connection/hooks/preflight.py": "2bf4c873fa07e0a7ace2d40384b3fbe8dfd9cc2b504af5727ab32ca6bf615895",
-    "hosts/cursor/fallback/omatic-server-connection/mcp.json": "79b7ff5bb57f93e088e87445ca7b10a5dd83a09240fa275911519020748d2046",
-    "hosts/cursor/fallback/omatic-core-crew/.cursor-plugin/plugin.json": "204e571c81e9acd2cb783b01c11e18ff951c37997740c66ed455246cb9d768a8",
+    "hosts/cursor/fallback/omatic-server-connection/mcp.json": "04cb7a76a4b2b2ba704714b63e0683c321454cafe387bf830784568d39254263",
+    "hosts/cursor/fallback/omatic-core-crew/.cursor-plugin/plugin.json": "c13b69113111d9476608581935eee9faef09128e18a98b759b6ca3967186012d",
     "hosts/cursor/fallback/omatic-core-crew/agents/data.md": "21940bbd42e753f78b503c28a009cce1152d3f765c9167aadc6d9013f11098c2",
     "hosts/cursor/fallback/omatic-core-crew/agents/fred.md": "37e218239a18a1015f9774c1c0a40bb6fec132eba7bfc06bf2c2bdf3ef282981",
     "hosts/cursor/fallback/omatic-core-crew/agents/probot.md": "cb4bd2a17175c35a43cebce8e9f20f8dae7776a5a9c60c399090bab2592dc874",
@@ -241,7 +241,7 @@
     "hosts/codex/skills/probot-orchestrator/reference/startup-card.md": "5b7ea33649c9104bff1f64a361dbf1eed36ccd3a41e1d7d3caa1bccfe0bc0b29",
     "hosts/codex/skills/probot-orchestrator/reference/startup-protocol.md": "83c0b9766aac15e78b6f96ade77c682307af5517caadb24c6354a1c11710d099",
     "hosts/codex/skills/probot-orchestrator/reference/triage-method.md": "ed044f458e9bdc80d336abd7ee51b725884cbfa2c189854aad7c98f08b85c8f3",
-    ".claude-plugin/marketplace.json": "efe4dfa83899b453fd9dab2172c22a4f34ec674ee47ea819adb43bfc85116633",
-    ".cursor-plugin/marketplace.json": "6a29516bb1d15badf9bcfc82f940469a58def9f9c474395cf58d687ef3639c37"
+    ".claude-plugin/marketplace.json": "c3aa247d2f2bcd478abbc73482df0149aae3786999849e59ffa3118a05504fc6",
+    ".cursor-plugin/marketplace.json": "ebc37357c6376bbc6bf15b6a5c4590e1995382916bd170ff793260cabc09b706"
   }
 }

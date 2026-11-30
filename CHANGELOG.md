@@ -6,6 +6,22 @@ All times America/New_York.
 
 - Use synthetic support-skill examples, validate public source digests before packaging, and align SQL guidance with supported hosts.
 
+## 1.3.1 (2026-11-30)
+
+### Fixed
+- **Cursor agentic MCP connect:** `hosts/cursor/*/mcp.json` now ships the
+  concrete cloud URL `https://factory.o-matic.ai/mcp` instead of
+  `${SERVER_URL}`. Cursor plugin variable `default` does not substitute until
+  Plugins → Configure, so the placeholder blocked agents (OF-98/OF-99). Removed
+  Cursor `variables.SERVER_URL` so install no longer requires Configure for
+  Foundry cloud. On-prem override: `~/.cursor/mcp.json`.
+- Docs: `docs/CURSOR-AGENTIC-INSTALL.md`; check script
+  `scripts/verify-cursor-mcp-url.py`.
+
+### Changed
+- Plugin version 1.3.0 → 1.3.1 (Claude and Cursor `omatic-server-connection`,
+  fallback `omatic-core-crew`, root marketplaces).
+
 ## 1.3.0 (2026-11-29)
 
 Data's four support skills ship next to `data-analyst`. OpenClaw stays at

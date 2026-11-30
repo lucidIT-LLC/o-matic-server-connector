@@ -20,6 +20,8 @@
 
 This repository is the public source for the Server **connection** plugin. It does **not** replace o-MATIC Server, invent factory grants, ship credentials, or claim workflow completion while Server workflow bindings remain unbound.
 
+**1.3.1: Cursor agentic MCP.** Cursor `mcp.json` ships `https://factory.o-matic.ai/mcp` literally (no `${SERVER_URL}` / Configure gate). See [docs/CURSOR-AGENTIC-INSTALL.md](docs/CURSOR-AGENTIC-INSTALL.md).
+
 **1.3.0: Data support skills.** `data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` in every crew-carrying Claude, Cursor and Codex package (public-reviewed sources in `source/core-crew/skills/`).
 
 **1.2.0: host components.** Grok Bot gets the `omatic-routing-clamp` skill (specialist work must arrive through `kernel_delegate` to a live roster role; refusal proof in `hosts/grok/`). Codex ships its plugin with generated `skills/` and a fixture-proven PreToolUse preflight. Microsoft 365 Copilot gets a read-only declarative agent with pinned tools (`hosts/copilot/declarative-agent/`). See `CHANGELOG.md` for what is proven and what is still a host or tenant step.
@@ -68,7 +70,7 @@ Diagnostic tools registered by the native plugin (when the host admits them): `o
 
 ## Cursor / Hermes / Copilot
 
-- **Cursor:** wire `hosts/cursor/hooks/` into `~/.cursor/hooks.json`, keep MCP `o-matic-server`, and project agents/skills from gold (same plugin as Copilot).
+- **Cursor (agentic):** install marketplace plugin `omatic-server-connection` ≥ 1.3.1. Cloud MCP URL is shipped in `mcp.json` — no Plugins → Configure for Foundry. Verify with `python3 -B scripts/verify-cursor-mcp-url.py`. Full checklist: [docs/CURSOR-AGENTIC-INSTALL.md](docs/CURSOR-AGENTIC-INSTALL.md). Optional: wire `hosts/cursor/hooks/` into `~/.cursor/hooks.json`; user MCP `~/.cursor/mcp.json` remains the on-prem / fallback path.
 - **Hermes:** project `AGENTS.md` / `HERMES.md` / `SOUL.md` from the same gold; connect MCP to the Server. No Hermes-only personality fork.
 - **Copilot:** upload `hosts/copilot/omatic-server-0.1.7-mcp.zip` via M365 admin center **Agents → Tools → Registry → Upload** (existing OAuth reference). Emit agent/skill packages from gold — not a separate Copilot connector product.
 - **Grok:** configure the remote MCP URL from `hosts/grok/MCP-SETUP.json`. Agents still come from gold projections.

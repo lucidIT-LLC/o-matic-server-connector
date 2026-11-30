@@ -1,7 +1,7 @@
 {
   "name": "omatic-core-crew",
   "displayName": "o-MATIC Core Crew",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "o-MATIC core crew: Probot, Fred, and Data, generated from the gold record. Depends on the o-MATIC Server Connection plugin for the Server MCP connection. Ships no MCP server of its own.",
   "author": {
     "name": "LucidIT, LLC",

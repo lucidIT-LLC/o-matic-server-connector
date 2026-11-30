@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "source" / "core-crew"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 DEFAULT_MCP_URL = "https://factory.o-matic.ai/mcp"
 CLAUDE_MCP_NAME = "o-matic-server"
 CURSOR_MCP_NAME = "omatic-server"  # matches hosts/cursor/hooks/preflight.py default
@@ -320,21 +320,12 @@ def cursor_plugin_manifest(name: str, description: str, *, with_mcp: bool, with_
     if with_hooks:
         manifest["hooks"] = "./hooks/hooks.json"
     if with_mcp:
+        # Ship a concrete cloud URL in mcp.json. Cursor plugin variables are
+        # dashboard/Configure-only: schema `default` does NOT substitute at
+        # runtime until a human opens Configure, so `${SERVER_URL}` blocked
+        # agentic install (OF-98/OF-99). On-prem override: user ~/.cursor/mcp.json
+        # or Plugins → Configure after adding a variable in a fork.
         manifest["mcpServers"] = "./mcp.json"
-        manifest["variables"] = {
-            "type": "object",
-            "properties": {
-                "SERVER_URL": {
-                    "type": "string",
-                    "title": "o-MATIC Server URL",
-                    "description": (
-                        "Cloud default: https://factory.o-matic.ai/mcp. "
-                        "For on-premises, enter the HTTPS MCP URL for that Server."
-                    ),
-                    "default": DEFAULT_MCP_URL,
-                }
-            },
-        }
     return manifest
 
 
@@ -356,7 +347,7 @@ def cursor_mcp() -> dict:
     return {
         "mcpServers": {
             CURSOR_MCP_NAME: {
-                "url": "${SERVER_URL}",
+                "url": DEFAULT_MCP_URL,
             }
         }
     }
@@ -392,18 +383,19 @@ def write_cursor_hooks(plugin_root: Path) -> None:
 
 def bundled_connection_description() -> str:
     return (
-        "o-MATIC Server Connection plus the core crew. One install configures the "
-        "existing o-MATIC Server MCP connection (cloud default, or an operator-entered "
-        "on-prem URL) and loads Probot, Fred, and Data. It does not create a Server, "
-        "dispatch agents, or change authentication."
+        "o-MATIC Server Connection plus the core crew. Cursor ships MCP at "
+        f"{DEFAULT_MCP_URL} with no Configure step for cloud; on-prem uses "
+        "~/.cursor/mcp.json. Loads Probot, Fred, and Data. Does not create a "
+        "Server, dispatch agents, or change authentication."
     )
 
 
 def connection_only_description() -> str:
     return (
         "o-MATIC Server Connection: reuses the host's OAuth/SSO to reach an existing "
-        "o-MATIC Server over MCP (cloud default, or an operator-entered on-prem URL). "
-        "It does not create a Server, dispatch agents, or change authentication."
+        f"o-MATIC Server over MCP (Cursor default {DEFAULT_MCP_URL}; on-prem via "
+        "~/.cursor/mcp.json). Does not create a Server, dispatch agents, or change "
+        "authentication."
     )
 
 
