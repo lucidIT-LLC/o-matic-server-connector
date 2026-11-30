@@ -1,81 +1,56 @@
 # Cursor — agentic install (omatic-server-connection)
 
-America/New_York. For agents and operators installing the connector without
-opening **Plugins → Configure**.
+America/New_York. For agents and operators installing the connector with a
+**Foundry default** and a **Configure override**.
 
 ## Goal
 
-Connect the plugin MCP surface to Foundry cloud
-(`https://factory.o-matic.ai/mcp`) and run `startup` + one orchestration tool
-without a human typing `SERVER_URL`.
+Connect plugin MCP to Foundry cloud by default
+(`https://factory.o-matic.ai/mcp`) and still let the operator change
+`SERVER_URL` in Plugins → Configure for on-prem / other Servers.
 
-## What was partial (before 1.3.1)
+## Design (1.3.2+)
 
-| Step | Who | Problem |
-|---|---|---|
-| Marketplace install | agent or human | OK |
-| `mcp.json` URL | Cursor | Used `${SERVER_URL}`; schema `default` did **not** substitute until Configure |
-| Cache pin of concrete URL | agent | Cursor restored `${SERVER_URL}` from the plugin template |
-| Plugins → Configure `SERVER_URL` | **human** | Required for cloud |
-| OAuth approve | human (once) | Separate plugin MCP identity vs user `o-matic-server` |
-| Reload / Retry | human or command palette | Needed after Configure |
+| Piece | Behavior |
+|---|---|
+| `mcp.json` | `"url": "${SERVER_URL}"` so Configure can override |
+| `plugin.json` `variables.SERVER_URL` | `default`: `https://factory.o-matic.ai/mcp` |
+| Agentic cloud path | Accept the pre-filled default in Configure (no typing), **or** write user `~/.cursor/mcp.json` with the same URL |
+| On-prem | Set `SERVER_URL` in Configure, **or** user `~/.cursor/mcp.json` |
 
-Cursor docs: plugin `variables` values are set in the dashboard / Configure UI;
-the plugin only declares the schema. A `default` in the schema is not runtime
-substitution for an unset variable.
-
-## Durable fix (1.3.1+)
-
-- `hosts/cursor/bundled/mcp.json` ships the concrete URL
-  `https://factory.o-matic.ai/mcp` (same pattern as Cloudflare’s plugin).
-- `variables.SERVER_URL` removed from Cursor `plugin.json` so install does not
-  show **Finish plugin setup** for a public URL.
-- On-prem override: write user MCP
-  `~/.cursor/mcp.json` → `"url": "https://<your-server>/mcp"` (agent-writable),
-  or fork the plugin and change the shipped URL.
-
-Builder source of truth: `scripts/build_core_crew.py` (`DEFAULT_MCP_URL`,
-`cursor_mcp()`, `cursor_plugin_manifest()`).
+Cursor stores plugin variable values in its Configure / dashboard store (not a
+durable agent-editable file in the plugin cache). Cache pins of a concrete URL
+are restored from the template on refresh — do not rely on editing cache alone.
 
 ## Agent checklist
 
-1. Ensure marketplace `lucidIT-LLC/o-matic-server-connector` is added and
-   plugin `omatic-server-connection` ≥ **1.3.1** is installed/enabled.
-2. Verify cache (or marketplace pin) `mcp.json` has a real `https://` URL and
-   **no** `${SERVER_URL}`:
+1. Install/enable `omatic-server-connection` ≥ **1.3.2**.
+2. Verify packaging:
    ```bash
    python3 -B scripts/verify-cursor-mcp-url.py
    ```
-3. If Cursor still shows the old template, update the plugin from marketplace
-   (or reload after the pin includes 1.3.1). Do **not** rely on editing cache
-   alone across reloads.
-4. Call MCP `startup` with a stable `conversation_key` and a wire-returned
-   connection name (e.g. Foundry). Read `state` first.
-5. Call one orchestration-relevant tool (e.g. `omatic_guide` topic `operating`,
-   or `connections_list` / `kernel_session_get` as granted).
+3. Ensure `SERVER_URL` is the Foundry default (Configure → accept default) **or**
+   user MCP:
+   ```json
+   {
+     "mcpServers": {
+       "o-matic-server": {
+         "url": "https://factory.o-matic.ai/mcp",
+         "headers": {}
+       }
+     }
+   }
+   ```
+4. Call `startup` with a stable `conversation_key` and a wire-returned connection.
+5. Open **Probot / Fred / Data as full agent tabs** (not pasted Cloud instructions).
+   See [CURSOR-MULTI-AGENT-CAST.md](./CURSOR-MULTI-AGENT-CAST.md).
 
-## Remaining Cursor platform limits (not fixable in this repo)
+## Remaining Cursor platform limits
 
-1. **First-time OAuth** for the plugin MCP identity
-   (`plugin-omatic-server-connection-omatic-server`) may need a human click if
-   not already authorized. Subsequent sessions often skip the prompt.
-2. **Reload Window / MCP Retry** can still be required after install for the
-   host to pick up the new server — agents cannot always force Desktop reload.
-3. Plugin variable values (when used) are **not** agent-writable; that is why
-   the cloud URL is shipped literally instead of as `${SERVER_URL}`.
+1. Unset `${SERVER_URL}` may still show **Finish plugin setup** until Configure
+   accepts the default (schema default is not always applied at runtime).
+2. First-time OAuth for the plugin MCP identity may need a human click.
+3. Reload Window / MCP Retry may be required after plugin update.
 
-## Local fallback (always agent-writable)
-
-```json
-{
-  "mcpServers": {
-    "o-matic-server": {
-      "url": "https://factory.o-matic.ai/mcp",
-      "headers": {}
-    }
-  }
-}
-```
-
-Path: `~/.cursor/mcp.json`. This is the proven user-MCP path; the plugin path
-should match it for cloud after 1.3.1.
+Builder source: `scripts/build_core_crew.py` (`DEFAULT_MCP_URL`, `cursor_mcp()`,
+`cursor_plugin_manifest()`).

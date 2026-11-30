@@ -6,16 +6,28 @@ All times America/New_York.
 
 - Use synthetic support-skill examples, validate public source digests before packaging, and align SQL guidance with supported hosts.
 
+## 1.3.2 (2026-11-30)
+
+### Fixed
+- **SERVER_URL Configure restored** with Foundry default
+  `https://factory.o-matic.ai/mcp`. `mcp.json` uses `${SERVER_URL}` again so
+  Plugins → Configure can override; default stays baked in (OF-99 follow-up).
+- **Fred / Data / Probot are full roster agents** in Cursor `agents/*.md`
+  (not role hats / Task-only subagents). Probot summary no longer says
+  “skills not agents.” Data agent frontmatter lists support skills.
+
+### Added
+- `docs/CURSOR-MULTI-AGENT-CAST.md` — what the plugin loads vs paste; gaps vs
+  OpenClaw/gold; recommended Foundry desk path.
+
+### Changed
+- Plugin version 1.3.1 → 1.3.2.
+
 ## 1.3.1 (2026-11-30)
 
 ### Fixed
-- **Cursor agentic MCP connect:** `hosts/cursor/*/mcp.json` now ships the
-  concrete cloud URL `https://factory.o-matic.ai/mcp` instead of
-  `${SERVER_URL}`. Cursor plugin variable `default` does not substitute until
-  Plugins → Configure, so the placeholder blocked agents (OF-98/OF-99). Removed
-  Cursor `variables.SERVER_URL` so install no longer requires Configure for
-  Foundry cloud. On-prem override: `~/.cursor/mcp.json`.
-- Docs: `docs/CURSOR-AGENTIC-INSTALL.md`; check script
+- First pass at Cursor agentic MCP (concrete URL). Superseded for override by
+  **1.3.2** (default + Configure). Docs: `docs/CURSOR-AGENTIC-INSTALL.md`;
   `scripts/verify-cursor-mcp-url.py`.
 
 ### Changed

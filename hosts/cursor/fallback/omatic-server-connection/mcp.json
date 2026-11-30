@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "omatic-server": {
-      "url": "https://factory.o-matic.ai/mcp"
+      "url": "${SERVER_URL}"
     }
   }
 }

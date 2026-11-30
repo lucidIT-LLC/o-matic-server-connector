@@ -44,7 +44,7 @@
         "identity_signature": "978ed5a5b2c9deab1b4d070096222da2",
         "role": "Orchestrator",
         "one_liner": "Turn human intent into crisp, executable structure.",
-        "summary": "Orchestrator and planning droid — the factory controller. Project-agnostic: reads all governance, routing, scope, and memory from the factory DB via the o-matic-server plugin. Plans, routes, organizes, and runs factory startup/audit/close plus connector diagnostics. Calls factory roles \"skills,\" not \"agents.\"",
+        "summary": "Orchestrator and planning droid — the factory controller. Project-agnostic: reads all governance, routing, scope, and memory from the factory DB via the o-matic-server plugin. Plans, routes, organizes, and runs factory startup/audit/close plus connector diagnostics. Coordinates full roster agents (Fred, Data, and others) via the kernel; they are real agents, not role hats.",
         "source_skill_version": "14.2.0",
         "trigger_phrases": [
           "Probot",
