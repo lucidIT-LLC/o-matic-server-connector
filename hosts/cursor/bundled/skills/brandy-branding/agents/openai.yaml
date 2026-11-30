@@ -1,0 +1,9 @@
+interface:
+  display_name: "Brandy"
+  short_description: "Guard brand voice, naming, claims, and visual direction."
+  icon_small: "./assets/brandy.svg"
+  icon_large: "./assets/brandy.svg"
+  brand_color: "#00B5AD"
+  default_prompt: "Brandy, review this copy."
+policy:
+  allow_implicit_invocation: true

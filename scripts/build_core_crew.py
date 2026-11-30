@@ -21,7 +21,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "source" / "core-crew"
-VERSION = "1.3.2"
+VERSION = "1.3.3"
 DEFAULT_MCP_URL = "https://factory.o-matic.ai/mcp"
 CLAUDE_MCP_NAME = "o-matic-server"
 CURSOR_MCP_NAME = "omatic-server"  # matches hosts/cursor/hooks/preflight.py default
@@ -430,10 +430,10 @@ def write_cursor_hooks(plugin_root: Path) -> None:
 
 def bundled_connection_description() -> str:
     return (
-        "o-MATIC Server Connection plus the core crew (Probot, Fred, Data as full "
-        f"roster agents). MCP default {DEFAULT_MCP_URL}; Plugins → Configure "
-        "SERVER_URL to override. Does not create a Server, dispatch agents, or "
-        "change authentication."
+        "o-MATIC Server Connection plus the full gold roster as Cursor custom "
+        f"agents (same identity, multi-factory seating). MCP default {DEFAULT_MCP_URL}; "
+        "Plugins → Configure SERVER_URL to override. Does not create a Server, "
+        "dispatch agents, or change authentication."
     )
 
 
@@ -493,6 +493,37 @@ def write_claude_fallback(root: Path, gold: dict) -> tuple[Path, Path]:
     return connection, crew
 
 
+def overlay_cursor_full_gold_cast(plugin_root: Path) -> None:
+    """Seat Foundry gold projections into Cursor bundled agents/skills.
+
+    Core crew (probot/fred/data) stay builder-generated. Other gold-locked
+    personas copy from hosts/cursor/agents + companion skills. Same identity
+    for every factory environment — not cloned personas.
+    """
+    gold_agents = REPO / "hosts" / "cursor" / "agents"
+    gold_skills = REPO / "hosts" / "cursor" / "skills"
+    agents_dir = plugin_root / "agents"
+    skills_dir = plugin_root / "skills"
+    if not gold_agents.is_dir():
+        return
+    for src in sorted(gold_agents.glob("*.md")):
+        if src.stem in CORE_AGENTS:
+            continue
+        shutil.copyfile(src, agents_dir / src.name)
+    if gold_skills.is_dir():
+        preserve = set(SKILLS.values())
+        for extras in ROLE_SUPPORT_SKILLS.values():
+            preserve.update(extras)
+        preserve.update(GOVERNANCE_SKILLS)
+        for skill in sorted(gold_skills.iterdir()):
+            if not skill.is_dir() or skill.name in preserve:
+                continue
+            dest = skills_dir / skill.name
+            if dest.exists():
+                shutil.rmtree(dest)
+            copy_tree(skill, dest)
+
+
 def write_cursor_bundled(root: Path, gold: dict) -> Path:
     plugin = root / "hosts" / "cursor" / "bundled"
     if plugin.exists():
@@ -507,6 +538,7 @@ def write_cursor_bundled(root: Path, gold: dict) -> Path:
     write(plugin / "mcp.json", dump(cursor_mcp()))
     write_cursor_hooks(plugin)
     write_skills_and_agents(plugin, gold)
+    overlay_cursor_full_gold_cast(plugin)
     return plugin
 
 

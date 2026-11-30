@@ -8,6 +8,7 @@ America/New_York. For agents and operators installing the connector with a
 Connect plugin MCP to Foundry cloud by default
 (`https://factory.o-matic.ai/mcp`) and still let the operator change
 `SERVER_URL` in Plugins → Configure for on-prem / other Servers.
+Requires plugin ≥ **1.3.3** for the full gold Cursor roster (same identity, multi-factory seating).
 
 ## Design (1.3.2+)
 

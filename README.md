@@ -20,7 +20,7 @@
 
 This repository is the public source for the Server **connection** plugin. It does **not** replace o-MATIC Server, invent factory grants, ship credentials, or claim workflow completion while Server workflow bindings remain unbound.
 
-**1.3.2: Cursor cast + MCP.** Fred/Data/Probot ship as **full roster agents**. MCP keeps `SERVER_URL` Configure with Foundry default. See [docs/CURSOR-AGENTIC-INSTALL.md](docs/CURSOR-AGENTIC-INSTALL.md) and [docs/CURSOR-MULTI-AGENT-CAST.md](docs/CURSOR-MULTI-AGENT-CAST.md).
+**1.3.3: Full gold Cursor roster + MCP.** All 15 gold-locked personas ship as **full Cursor custom agents** (same identity, multi-factory seating). Probot/Fred/Data remain generated core; others overlay from gold projections. MCP keeps `SERVER_URL` Configure with Foundry default. See [docs/CURSOR-AGENTIC-INSTALL.md](docs/CURSOR-AGENTIC-INSTALL.md) and [docs/CURSOR-MULTI-AGENT-CAST.md](docs/CURSOR-MULTI-AGENT-CAST.md).
 
 **1.3.0: Data support skills.** `data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` in every crew-carrying Claude, Cursor and Codex package (public-reviewed sources in `source/core-crew/skills/`).
 
@@ -70,7 +70,7 @@ Diagnostic tools registered by the native plugin (when the host admits them): `o
 
 ## Cursor / Hermes / Copilot
 
-- **Cursor (agentic + cast):** install `omatic-server-connection` ≥ 1.3.2. Accept Foundry default `SERVER_URL` in Configure (or override). Open Probot/Fred/Data as full agent tabs — do not paste personas into Cloud Agents. Verify with `python3 -B scripts/verify-cursor-mcp-url.py`. [CURSOR-AGENTIC-INSTALL.md](docs/CURSOR-AGENTIC-INSTALL.md) · [CURSOR-MULTI-AGENT-CAST.md](docs/CURSOR-MULTI-AGENT-CAST.md).
+- **Cursor (agentic + cast):** install `omatic-server-connection` ≥ 1.3.3. Accept Foundry default `SERVER_URL` in Configure (or override). Open Probot/Fred/Data as full agent tabs — do not paste personas into Cloud Agents. Verify with `python3 -B scripts/verify-cursor-mcp-url.py`. [CURSOR-AGENTIC-INSTALL.md](docs/CURSOR-AGENTIC-INSTALL.md) · [CURSOR-MULTI-AGENT-CAST.md](docs/CURSOR-MULTI-AGENT-CAST.md).
 - **Hermes:** project `AGENTS.md` / `HERMES.md` / `SOUL.md` from the same gold; connect MCP to the Server. No Hermes-only personality fork.
 - **Copilot:** upload `hosts/copilot/omatic-server-0.1.7-mcp.zip` via M365 admin center **Agents → Tools → Registry → Upload** (existing OAuth reference). Emit agent/skill packages from gold — not a separate Copilot connector product.
 - **Grok:** configure the remote MCP URL from `hosts/grok/MCP-SETUP.json`. Agents still come from gold projections.

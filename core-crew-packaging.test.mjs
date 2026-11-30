@@ -18,7 +18,7 @@ test("core-crew builder outputs are committed, deterministic, and have no releas
 
 test("bundled Claude plugin carries crew skills, agents, and a user-set MCP URL", async () => {
   const plugin = await readJson("hosts/claude/bundled/omatic-server-connection/.claude-plugin/plugin.json");
-  assert.equal(plugin.version, "1.3.2");
+  assert.equal(plugin.version, "1.3.3");
   assert.equal(plugin.skills, "./skills/");
   assert.deepEqual(plugin.agents, ["./agents/probot.md", "./agents/fred.md", "./agents/data.md"]);
   assert.equal(plugin.mcpServers["o-matic-server"].url, "${user_config.server_url}");
@@ -41,7 +41,7 @@ test("fallback Claude crew plugin depends on the connection plugin and declares 
 
 test("bundled Cursor plugin keeps SERVER_URL Configure with Foundry default", async () => {
   const plugin = await readJson("hosts/cursor/bundled/.cursor-plugin/plugin.json");
-  assert.equal(plugin.version, "1.3.2");
+  assert.equal(plugin.version, "1.3.3");
   assert.equal(plugin.skills, "./skills/");
   assert.equal(plugin.agents, "./agents/");
   assert.equal(plugin.hooks, "./hooks/hooks.json");
@@ -92,3 +92,19 @@ test("Data support skills ship next to data-analyst in every crew-carrying packa
   }
   assert.ok(manifest.skills.indexOf("data-analyst") < manifest.skills.indexOf("data-postgres-admin"));
 });
+
+test("Cursor bundled ships full gold roster as custom agents", async () => {
+  const expected = [
+    "andy","brandy","carver","data","fred","jake","jay","jerry","jo",
+    "monet","netbot","probot","scout","smith","walter",
+  ];
+  for (const name of expected) {
+    const body = await readFile(path.join(here, "hosts/cursor/bundled/agents", `${name}.md`), "utf8");
+    assert.match(body, /real o-MATIC roster agent/);
+    assert.equal(body.includes("cloned persona"), false);
+  }
+  const plugin = await readJson("hosts/cursor/bundled/.cursor-plugin/plugin.json");
+  assert.match(plugin.description, /full gold roster/i);
+  assert.equal(plugin.variables.properties.SERVER_URL.default, "https://factory.o-matic.ai/mcp");
+});
+

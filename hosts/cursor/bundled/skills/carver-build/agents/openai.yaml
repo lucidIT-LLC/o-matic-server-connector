@@ -1,0 +1,9 @@
+interface:
+  display_name: "Carver"
+  short_description: "Build approved software and prove it with tests and readback."
+  icon_small: "./assets/carver.svg"
+  icon_large: "./assets/carver.svg"
+  brand_color: "#00B5AD"
+  default_prompt: "Carver, build this."
+policy:
+  allow_implicit_invocation: true

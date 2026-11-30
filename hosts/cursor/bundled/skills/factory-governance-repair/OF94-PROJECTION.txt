@@ -1,0 +1,4 @@
+OF-94 projection into connector/desk skills.
+Source was a local cache of gold-exported skill content.
+Agency/Firm/Studio marketplace packs are RETIRED (#899) — do not pin them.
+Source path at copy time: /Users/lucid/.cursor/plugins/cache/o-matic-agency/82202624/b7adf2fff095f845f278c19e0f1f18a6aa62d105/skills/factory-governance-repair

@@ -4,6 +4,23 @@ All times America/New_York.
 
 ## Unreleased
 
+## 1.3.3 (2026-11-30)
+
+### Added
+- **Full gold roster** as Cursor custom agents in `hosts/cursor/bundled/agents/`
+  (15 personas). Same gold identity seated into multiple factory environments —
+  not clones. OF-100 membership matrix drives desk subsets.
+- Builder `overlay_cursor_full_gold_cast` keeps Probot/Fred/Data generated and
+  overlays the remaining gold cast from `hosts/cursor/agents`.
+
+### Changed
+- Plugin version 1.3.2 → 1.3.3. Description: full gold roster + SERVER_URL Configure.
+
+### Notes
+- Nest DB gap: Netbot + Jerry missing on Nest `factory.persona`; OpenClaw/Nest
+  desks still host-seat Foundry gold for those identities.
+
+
 - Use synthetic support-skill examples, validate public source digests before packaging, and align SQL guidance with supported hosts.
 
 ## 1.3.2 (2026-11-30)
