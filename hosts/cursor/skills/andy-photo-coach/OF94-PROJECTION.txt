@@ -1,0 +1,4 @@
+OF-94 projection into connector/desk skills.
+Source was a local cache of gold-exported skill content.
+Agency/Firm/Studio marketplace packs are RETIRED (#899) — do not pin them.
+Source path at copy time: /Users/lucid/.cursor/plugins/cache/o-matic-studio/82202625/bfaa5b09714735542989d0c124287876d5ac9926/skills/andy-photo-coach

@@ -4,7 +4,52 @@ All times America/New_York.
 
 ## Unreleased
 
+## 1.3.3 (2026-11-30)
+
+### Added
+- **Full gold roster** as Cursor custom agents in `hosts/cursor/bundled/agents/`
+  (15 personas). Same gold identity seated into multiple factory environments —
+  not clones. OF-100 membership matrix drives desk subsets.
+- Builder `overlay_cursor_full_gold_cast` keeps Probot/Fred/Data generated and
+  overlays the remaining gold cast from `hosts/cursor/agents`.
+
+### Changed
+- Plugin version 1.3.2 → 1.3.3. Description: full gold roster + SERVER_URL Configure.
+
+### Notes
+- Nest DB gap: Netbot + Jerry missing on Nest `factory.persona`; OpenClaw/Nest
+  desks still host-seat Foundry gold for those identities.
+
+
 - Use synthetic support-skill examples, validate public source digests before packaging, and align SQL guidance with supported hosts.
+
+## 1.3.2 (2026-11-30)
+
+### Fixed
+- **SERVER_URL Configure restored** with Foundry default
+  `https://factory.o-matic.ai/mcp`. `mcp.json` uses `${SERVER_URL}` again so
+  Plugins → Configure can override; default stays baked in (OF-99 follow-up).
+- **Fred / Data / Probot are full roster agents** in Cursor `agents/*.md`
+  (not role hats / Task-only subagents). Probot summary no longer says
+  “skills not agents.” Data agent frontmatter lists support skills.
+
+### Added
+- `docs/CURSOR-MULTI-AGENT-CAST.md` — what the plugin loads vs paste; gaps vs
+  OpenClaw/gold; recommended Foundry desk path.
+
+### Changed
+- Plugin version 1.3.1 → 1.3.2.
+
+## 1.3.1 (2026-11-30)
+
+### Fixed
+- First pass at Cursor agentic MCP (concrete URL). Superseded for override by
+  **1.3.2** (default + Configure). Docs: `docs/CURSOR-AGENTIC-INSTALL.md`;
+  `scripts/verify-cursor-mcp-url.py`.
+
+### Changed
+- Plugin version 1.3.0 → 1.3.1 (Claude and Cursor `omatic-server-connection`,
+  fallback `omatic-core-crew`, root marketplaces).
 
 ## 1.3.0 (2026-11-29)
 

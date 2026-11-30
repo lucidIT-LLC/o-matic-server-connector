@@ -1,0 +1,4 @@
+OF-94 projection into connector/desk skills.
+Source was a local cache of gold-exported skill content.
+Agency/Firm/Studio marketplace packs are RETIRED (#899) — do not pin them.
+Source path at copy time: /Users/lucid/.cursor/plugins/cache/o-matic-firm/82202626/fc800004ba181c71c2619ccfb46230fa64fe07a4/skills/smith-evals

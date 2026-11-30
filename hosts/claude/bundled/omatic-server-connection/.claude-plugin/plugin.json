@@ -1,8 +1,8 @@
 {
   "name": "omatic-server-connection",
   "displayName": "o-MATIC Server Connection",
-  "version": "1.3.0",
-  "description": "o-MATIC Server Connection plus the core crew. One install configures the existing o-MATIC Server MCP connection (cloud default, or an operator-entered on-prem URL) and loads Probot, Fred, and Data. It does not create a Server, dispatch agents, or change authentication.",
+  "version": "1.3.3",
+  "description": "o-MATIC Server Connection plus the full gold roster as Cursor custom agents (same identity, multi-factory seating). MCP default https://factory.o-matic.ai/mcp; Plugins → Configure SERVER_URL to override. Does not create a Server, dispatch agents, or change authentication.",
   "author": {
     "name": "LucidIT, LLC",
     "url": "https://o-matic.ai"
