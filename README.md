@@ -20,7 +20,7 @@
 
 This repository is the public source for the Server **connection** plugin. It does **not** replace o-MATIC Server, invent factory grants, ship credentials, or claim workflow completion while Server workflow bindings remain unbound.
 
-**1.3.0: Data support skills.** `data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` in every crew-carrying Claude, Cursor and Codex package (sources in `source/core-crew/skills/`, identical to `lucidIT-LLC/o-matic-skills` PR #3).
+**1.3.0: Data support skills.** `data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` in every crew-carrying Claude, Cursor and Codex package (public-reviewed sources in `source/core-crew/skills/`).
 
 **1.2.0: host components.** Grok Bot gets the `omatic-routing-clamp` skill (specialist work must arrive through `kernel_delegate` to a live roster role; refusal proof in `hosts/grok/`). Codex ships its plugin with generated `skills/` and a fixture-proven PreToolUse preflight. Microsoft 365 Copilot gets a read-only declarative agent with pinned tools (`hosts/copilot/declarative-agent/`). See `CHANGELOG.md` for what is proven and what is still a host or tenant step.
 

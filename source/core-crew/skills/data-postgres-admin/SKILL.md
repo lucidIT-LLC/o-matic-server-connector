@@ -7,7 +7,7 @@ version: 1.0.0
 
 # data-postgres-admin
 
-Data's DBA skill. Voice, lane and factory ritual stay in Data's persona skill; this skill adds the PostgreSQL procedure and the MCP tool calls. Target server: PostgreSQL 19 (19.0 released November 19, 2026; supported majors 19, 18, 17, 16, 15; https://www.postgresql.org/support/versioning/). The lucidIT factory database reported `server_version` 19.0 on November 29, 2026 (live read, ET).
+Data's DBA skill. Voice, lane and factory ritual stay in Data's persona skill; this skill adds the PostgreSQL procedure and the MCP tool calls. Target server: PostgreSQL 19 (19.0 released November 19, 2026; supported majors 19, 18, 17, 16, 15; https://www.postgresql.org/support/versioning/).
 
 Labels used below: **Verified** = read from source code, live tool schema or a live read-only query. **Vendor** = vendor documentation (URL given). **Judgment** = a recommendation, not a vendor statement. **OPEN** = not resolved; do not rely on it.
 
@@ -28,9 +28,9 @@ Live tool names (Verified, GetDynamicTools, November 29, 2026): `startup`, `conn
 
 What the server actually does (Verified against o-matic-server source at commit 6ec1512, the running 3.0.7 release, `src/omatic_embedder/mcp_server.py`):
 - **Grant permission.** `startup` returns each granted connection with `username` and `permission` (`read_only` or `read_write`). Read both before any query.
-- **Read-only is honored only for non-owner logins.** On a connection whose `permission` is `read_only` and whose login does not own the database, the server opens a READ ONLY transaction (`connect()`, lines 1517–1529) and refuses statements its classifier labels write or destructive (`factory_query`, lines 1612–1616). If the login owns the database, both protections are skipped and the server runs `SET default_transaction_read_only = off` (lines 1491–1516). A factory's own `*_llm` login owns its database, so on that connection `factory_query` has full SQL authority.
-  - Live, November 29, 2026: `Jerry lucidIT` (`jerry_ro`, read_only, not owner) showed `transaction_read_only = on` and no table write privileges. `lucidIT Corp` (`lucidit_llm`, owner) showed `transaction_read_only = off` and write privilege on 251 tables.
-  - Consequence: on an owner connection, nothing but Data's own discipline stops a write. Treat every non-SELECT `factory_query` text as a gated write. When a non-owner read_only connection is granted for the same database, use it for reads.
+- **For reads, require a non-owner read-only connection.** Verify its effective permissions with the operator and do not assume the saved connection label or role name is sufficient.
+  - Synthetic example: a non-owner `example_reader` has `transaction_read_only = on` and no table write privileges; a separate `example_owner` is not suitable for read-only work. These are fictional roles, not production observations.
+  - If an approved read-only connection for that database is unavailable, stop and request an authorized read path.
 - **`confirm_destructive` is ignored** ("accepted for older clients but does not gate execution", live schema).
 - **One call is one transaction.** `factory_query` runs the text inside a psycopg transaction that commits when the call succeeds and rolls back on error (lines 1617–1638). A `DO` block with a row-count check that raises an exception therefore rolls the whole call back (Vendor: https://www.postgresql.org/docs/current/sql-do.html, https://www.postgresql.org/docs/current/plpgsql-statements.html).
 - **Send exactly one statement per call.** psycopg 3 accepts several semicolon-separated statements when no parameters are passed, but only the first result set is returned (https://www.psycopg.org/psycopg3/docs/basic/from_pg2.html). `factory_query` reads only that first result.
@@ -102,7 +102,7 @@ Never use a raw `psql` shell when an MCP tool covers the step. Never use the arc
 1. Factory DBs: `db_health_snapshot {"connection":"<conn>"}` (read-only: HNSW utilization, connection pressure, per-table autovacuum and dead tuples, Verified live schema). Elsewhere: `analyze_db_health {"health_type":"vacuum,index,buffer,connection"}` or Toolbox `list_top_bloated_tables` and `list_table_stats`.
 2. Read `n_dead_tup`, `last_autovacuum` and `last_autoanalyze` from `pg_stat_user_tables` (https://www.postgresql.org/docs/current/monitoring-stats.html). On PostgreSQL 19 also read `pg_stat_autovacuum_scores` (https://www.postgresql.org/docs/current/release-19.html).
 3. Prefer per-table autovacuum tuning to manual VACUUM FULL. Autovacuum never runs VACUUM FULL, and vacuum also protects against XID and multixact wraparound (https://www.postgresql.org/docs/current/routine-vacuuming.html ; settings: https://www.postgresql.org/docs/current/runtime-config-vacuum.html, https://www.postgresql.org/docs/current/runtime-config-autovacuum.html). PostgreSQL 19 adds parallel autovacuum workers (`autovacuum_max_parallel_workers`, per-table `autovacuum_parallel_workers`) (release notes).
-4. On PostgreSQL 19 propose `REPACK (CONCURRENTLY)` instead of VACUUM FULL. It rebuilds without access-exclusive locking; progress is in `pg_stat_progress_repack` (https://www.postgresql.org/docs/current/release-19.html, https://www.postgresql.org/docs/current/sql-repack.html). It is a write, and it cannot run in a transaction block, so not through `factory_query`.
+4. PostgreSQL 19 `REPACK (CONCURRENTLY)` allows access during the main rewrite, but takes `ACCESS EXCLUSIVE` for the final swap. Plan for lock acquisition and blocking; monitor `pg_stat_progress_repack`. It is a write and cannot run in a transaction block, so do not run it through `factory_query`. See https://www.postgresql.org/docs/19/sql-repack.html.
 5. Per-table autovacuum settings (`ALTER TABLE … SET (autovacuum_vacuum_scale_factor = …)`) are DDL and go through the gate.
 
 ### E. Backups and restore (plan and verify; never execute without approval)
@@ -113,7 +113,7 @@ Never use a raw `psql` shell when an MCP tool covers the step. Never use the arc
 - No reviewed MCP server runs pg_dump, pg_restore or pg_basebackup. They are host jobs. Data writes the runbook; execution is a host task approved by Jimmy.
 
 ### F. Roles and privileges
-1. Audit: Toolbox `list_roles`, or `SELECT rolname, rolsuper, rolcreaterole, rolcreatedb, rolbypassrls, rolcanlogin, rolconfig FROM pg_roles`. Check a login's real write reach with `has_table_privilege(current_user, <oid>, 'INSERT')` (and UPDATE, DELETE, TRUNCATE). A role named `*_ro` is not proof of read-only: on November 29, 2026, `jerry_ro` on the theNest connection held INSERT and UPDATE on 14 `finance.*` tables (live read).
+1. Audit with `list_roles` or PostgreSQL privilege checks. Verify effective privileges rather than relying on role names. In a synthetic lab, `example_reader` should be unable to modify `example_schema.example_table`; do not test by writing to a live table.
 2. New objects belong to their owner until granted; `PUBLIC` grants reach every role (https://www.postgresql.org/docs/current/ddl-priv.html). Default privileges: https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html. Predefined roles: `pg_read_all_data` (does not bypass RLS), `pg_maintain` (VACUUM, ANALYZE, CLUSTER, REPACK, REFRESH MATERIALIZED VIEW, REINDEX, LOCK TABLE), `pg_monitor` (https://www.postgresql.org/docs/current/predefined-roles.html).
 3. Data's own roles (DDL, gated). Pattern from https://github.com/awslabs/mcp/blob/main/src/postgres-mcp-server/README.md:
    - `data_ro`: LOGIN, NOSUPERUSER. CONNECT, USAGE and SELECT, `ALTER DEFAULT PRIVILEGES … GRANT SELECT`, and `pg_monitor`. `ALTER ROLE data_ro SET default_transaction_read_only = on`, `statement_timeout = '30s'`, `lock_timeout = '5s'`.

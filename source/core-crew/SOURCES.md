@@ -10,7 +10,7 @@ The skill headers still name the Agency package and the persona version they wer
 
 ## Data support skills (1.3.0)
 
-`data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` (`ROLE_SUPPORT_SKILLS` in the builder). They are byte-identical to `skills/<name>/SKILL.md` in `lucidIT-LLC/o-matic-skills` at commit `930a5946` (PR #3). Change them there first, then copy them here and regenerate.
+`data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` (`ROLE_SUPPORT_SKILLS` in the builder). These are public-reviewed derivatives, not raw exports of private skills. Keep all examples synthetic and omit installation-specific account, schema and permission observations. Review the complete revised public text before updating its digest pin in the builder, then regenerate all host packages. Do not copy private skill files directly into a public branch.
 
 ## Gold metadata
 

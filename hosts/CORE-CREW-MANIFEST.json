@@ -30,11 +30,11 @@
     "data": [
       {
         "skill": "data-postgres-admin",
-        "sha256": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595"
+        "sha256": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67"
       },
       {
         "skill": "data-pgvector",
-        "sha256": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18"
+        "sha256": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036"
       },
       {
         "skill": "data-vector-rag",
@@ -42,7 +42,7 @@
       },
       {
         "skill": "data-sql-analytics",
-        "sha256": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0"
+        "sha256": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5"
       }
     ]
   },
@@ -100,9 +100,9 @@
     "hosts/claude/bundled/omatic-server-connection/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/claude/bundled/omatic-server-connection/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/claude/bundled/omatic-server-connection/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
-    "hosts/claude/bundled/omatic-server-connection/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
-    "hosts/claude/bundled/omatic-server-connection/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
-    "hosts/claude/bundled/omatic-server-connection/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-pgvector/SKILL.md": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-postgres-admin/SKILL.md": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67",
+    "hosts/claude/bundled/omatic-server-connection/skills/data-sql-analytics/SKILL.md": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5",
     "hosts/claude/bundled/omatic-server-connection/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/claude/bundled/omatic-server-connection/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/claude/bundled/omatic-server-connection/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
@@ -130,9 +130,9 @@
     "hosts/claude/fallback/omatic-core-crew/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/claude/fallback/omatic-core-crew/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/claude/fallback/omatic-core-crew/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
-    "hosts/claude/fallback/omatic-core-crew/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
-    "hosts/claude/fallback/omatic-core-crew/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
-    "hosts/claude/fallback/omatic-core-crew/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-pgvector/SKILL.md": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-postgres-admin/SKILL.md": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67",
+    "hosts/claude/fallback/omatic-core-crew/skills/data-sql-analytics/SKILL.md": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5",
     "hosts/claude/fallback/omatic-core-crew/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/claude/fallback/omatic-core-crew/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/claude/fallback/omatic-core-crew/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
@@ -162,9 +162,9 @@
     "hosts/cursor/bundled/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/cursor/bundled/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/cursor/bundled/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
-    "hosts/cursor/bundled/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
-    "hosts/cursor/bundled/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
-    "hosts/cursor/bundled/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/cursor/bundled/skills/data-pgvector/SKILL.md": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036",
+    "hosts/cursor/bundled/skills/data-postgres-admin/SKILL.md": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67",
+    "hosts/cursor/bundled/skills/data-sql-analytics/SKILL.md": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5",
     "hosts/cursor/bundled/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/cursor/bundled/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/cursor/bundled/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
@@ -195,9 +195,9 @@
     "hosts/cursor/fallback/omatic-core-crew/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/cursor/fallback/omatic-core-crew/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/cursor/fallback/omatic-core-crew/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
-    "hosts/cursor/fallback/omatic-core-crew/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
-    "hosts/cursor/fallback/omatic-core-crew/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
-    "hosts/cursor/fallback/omatic-core-crew/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-pgvector/SKILL.md": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-postgres-admin/SKILL.md": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67",
+    "hosts/cursor/fallback/omatic-core-crew/skills/data-sql-analytics/SKILL.md": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5",
     "hosts/cursor/fallback/omatic-core-crew/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/cursor/fallback/omatic-core-crew/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/cursor/fallback/omatic-core-crew/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
@@ -220,9 +220,9 @@
     "hosts/codex/skills/data-analyst/reference/dba-operations.md": "babec75d2f00e336cba5f9ff3cf739d02f2ff6a2236680eee61abb09573343db",
     "hosts/codex/skills/data-analyst/reference/retrieval-disclosure.md": "c4b54771263dd07943fb5c355ecd29525e18d0b86c512960b548db4b8885c188",
     "hosts/codex/skills/data-analyst/reference/vector-search.md": "bf3496f0e610c047a3fb67f20e09ecd96762e0fcf4bc6065329343c45260e106",
-    "hosts/codex/skills/data-pgvector/SKILL.md": "66430e50f735b148c76814b6d2c0457ce60f6aa8aee1e50c9dbf1db9e1fd3f18",
-    "hosts/codex/skills/data-postgres-admin/SKILL.md": "5cbb7a2164985e422b3b1fce2221309c1b50b3cc2ad7ad35bf3a1acfeb9bf595",
-    "hosts/codex/skills/data-sql-analytics/SKILL.md": "ba1dbdbbe81504756425d8797366d3c10bfdd8e3cd33218a868d596dc2fad4d0",
+    "hosts/codex/skills/data-pgvector/SKILL.md": "365db06750bb6e7c0faf95996eb2c82213549498c72a8ebdd6d7ad3f6b7b7036",
+    "hosts/codex/skills/data-postgres-admin/SKILL.md": "018daf72f908f81d19e8f198a106d0a1e7f11a6f88b9b4fff272070708063b67",
+    "hosts/codex/skills/data-sql-analytics/SKILL.md": "849269bb077c2428c4dbec0a5d75cf20976f4750de75955dfcec57b291372fb5",
     "hosts/codex/skills/data-vector-rag/SKILL.md": "4bb5734798b12aa68781df019ed72644f53a0cd21c911aed0d4762475ef7a56b",
     "hosts/codex/skills/fred-storage/SKILL.md": "a25fe1ba884e9cfa6a7a0328a6115832915b75174300a22fdca34d6a449d01f4",
     "hosts/codex/skills/fred-storage/reference/file-vault.md": "6f6e15dee7d3de65d05c0b576284a7fd4bd4f3d2e6fd8ac5bab21d3134ef0273",
