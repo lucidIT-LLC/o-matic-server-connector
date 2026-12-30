@@ -1,7 +1,7 @@
-# o-MATIC Factory package — candidate contract
+# o-MATIC™ Factory package — candidate contract
 
 Operator direction, November 26, 2026 (clarified Jimmy 2026-11-27): launch
-o-MATIC Server with **one** multi-platform connector plugin that projects
+o-MATIC™ Server with **one** multi-platform connector plugin that projects
 downloadable, installable agents and skills from **DB gold** into every host
 agent-doc standard (OpenClaw, Hermes, Copilot, Cursor — and other host
 projections). **AI is AI** — packaging differs by host; agent identity does not

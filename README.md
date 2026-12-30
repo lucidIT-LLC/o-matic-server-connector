@@ -1,14 +1,14 @@
 <p align="center">
-  <img src=".github/brand/omatic-wordmark.png" width="240" alt="o-MATIC" />
+  <img src=".github/brand/omatic-wordmark.png" width="240" alt="o-MATIC™" />
 </p>
 
 <p align="center">
-  Built by <a href="https://o-matic.ai">o-MATIC</a>, the AI research division of <a href="https://lucidit.io">LucidIT, LLC</a>.
+  Built by <a href="https://o-matic.ai">o-MATIC™</a>, the AI research division of <a href="https://lucidit.io">LucidIT, LLC</a>.
 </p>
 
-# o-MATIC Server Connector
+# o-MATIC™ Server Connector
 
-**Candidate multi-platform connector plugin** for [o-MATIC Server](https://github.com/lucidIT-LLC/o-matic-server): one plugin id, MCP connection helpers, host governance hooks where the host allows them, and **agent/skill projections from DB gold** into every required host agent-doc standard.
+**Candidate multi-platform connector plugin** for [o-MATIC™ Server](https://github.com/lucidIT-LLC/o-matic-server): one plugin id, MCP connection helpers, host governance hooks where the host allows them, and **agent/skill projections from DB gold** into every required host agent-doc standard.
 
 | Field | Value |
 |---|---|
@@ -18,7 +18,7 @@
 | Release status | **Candidate** — not a production-approved full-factory package |
 | License | Business Source License 1.1 (`LICENSE.md`) |
 
-This repository is the public source for the Server **connection** plugin. It does **not** replace o-MATIC Server, invent factory grants, ship credentials, or claim workflow completion while Server workflow bindings remain unbound.
+This repository is the public source for the Server **connection** plugin. It does **not** replace o-MATIC™ Server, invent factory grants, ship credentials, or claim workflow completion while Server workflow bindings remain unbound.
 
 **1.3.0: Data support skills.** `data-postgres-admin`, `data-pgvector`, `data-vector-rag` and `data-sql-analytics` ship next to `data-analyst` in every crew-carrying Claude, Cursor and Codex package (public-reviewed sources in `source/core-crew/skills/`).
 
@@ -29,7 +29,7 @@ This repository is the public source for the Server **connection** plugin. It do
 ## What it does
 
 1. **One plugin, many hosts** — Cursor, Copilot, OpenClaw, Hermes (and Codex/Grok projections) share `omatic-governance`. Packaging shapes differ; product identity does not.
-2. **MCP connection** — reuse an existing configured o-MATIC Server MCP connection (cloud default `https://factory.o-matic.ai/mcp`, or an on-prem HTTPS MCP URL). Authentication stays with the host’s OAuth/SSO flow and the Server’s own grants.
+2. **MCP connection** — reuse an existing configured o-MATIC™ Server MCP connection (cloud default `https://factory.o-matic.ai/mcp`, or an on-prem HTTPS MCP URL). Authentication stays with the host’s OAuth/SSO flow and the Server’s own grants.
 3. **Agents + skills from gold** — project roster agents and skills into each host’s documented agent-doc files (OpenClaw workspace docs, Hermes context files, Copilot Agent Skills / packages, Cursor agents+skills). No host-unique personality forks.
 4. **Governance / orchestration hooks** — fail-closed preflight where the host supports it (`startup`, `search`, `factory_query`, kernel tools, claims, …). Generic SQL mutations stay refused until an exact-SQL operator-approval bridge exists on that host.
 5. **Peer memory** — local peer-memory helpers on hosts that load the native plugin (OpenClaw). Memory here is client-side bookkeeping; Server memory and kernel state remain on the Server.
@@ -103,8 +103,12 @@ python3 -B build_release.py --help
 
 ## Related doors
 
-- **o-MATIC Agency** — staff who run the factory (gold projections)  
-- **o-MATIC Firm** — expertise you retain  
-- **o-MATIC Studio** — people who design and build  
-- **o-MATIC Supply** — tools shelf (WordPress/Elementor, M365 tooling packages)  
+- **o-MATIC™ Agency** — staff who run the factory (gold projections)  
+- **o-MATIC™ Firm** — expertise you retain  
+- **o-MATIC™ Studio** — people who design and build  
+- **o-MATIC™ Supply** — tools shelf (WordPress/Elementor, M365 tooling packages)  
 - **This repo** — one Server connector plugin for multi-host landing, agents/skills included from gold
+
+## License and trademarks
+
+o-MATIC™ is a trademark of lucidIT LLC.

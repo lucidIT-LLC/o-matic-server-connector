@@ -1,6 +1,6 @@
 # Security
 
-This repository is a **candidate** client connector for o-MATIC Server. It does
+This repository is a **candidate** client connector for o-MATIC™ Server. It does
 not ship credentials, bearer tokens, or factory database passwords.
 
 Report security issues privately to LucidIT, LLC via the contact paths published
